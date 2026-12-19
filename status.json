@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T02:05:23.134Z",
+  "updated_at": "2026-12-19T02:08:36.865Z",
   "loop": {
     "state": "idle",
     "cycle_id": "2026-12-19",
@@ -9,19 +9,19 @@
   },
   "budget": {
     "day_cap_usd": 13,
-    "spent_today_usd": 5.3628,
-    "sdk_credit_used_usd": 6.5388,
+    "spent_today_usd": 5.4652,
+    "sdk_credit_used_usd": 6.6412,
     "api_used_usd": 0,
-    "month_spent_usd": 6.5388,
+    "month_spent_usd": 6.6412,
     "month_cap_usd": 250,
     "month_sdk_credit_usd": 100
   },
   "champion": {
     "template_version": "v1",
-    "v1cs_rate": null,
-    "ci_low": null,
-    "ci_high": null,
-    "n": 0
+    "v1cs_rate": 1,
+    "ci_low": 1,
+    "ci_high": 1,
+    "n": 1
   },
   "challengers": [],
   "agents": [],
@@ -32,9 +32,9 @@
       "domain": "web_game",
       "brief_title": "Rooftop Courier Dash",
       "stage": "done",
-      "v1cs": null,
+      "v1cs": 1,
       "failures": [],
-      "cost_usd": 1.7086,
+      "cost_usd": 1.811,
       "template_version": "v1",
       "date": "2026-12-19"
     },
@@ -148,10 +148,10 @@
     {
       "date": "2026-12-19",
       "template_version": "v1",
-      "v1cs_rate": null,
-      "n": 0,
+      "v1cs_rate": 1,
+      "n": 1,
       "loops": 5,
-      "cost_usd": 5.3628
+      "cost_usd": 5.4652
     }
   ],
   "events": [
@@ -159,7 +159,7 @@
       "t": "2026-12-19T00:00:00Z",
       "agent": "grader",
       "level": "info",
-      "msg": "Rooftop Courier Dash: not scored, runs clean"
+      "msg": "Rooftop Courier Dash: clean first build"
     },
     {
       "t": "2026-12-19T00:00:00Z",
