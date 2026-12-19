@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; script-src-attr 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Kraft Lab</title>
+<meta name="claude:search" content="A dark agent-swarm mission-control dashboard for Kraft Lab, the self-improving test loop behind Kraft AI. It shows the loop's agents as a live animated swarm graph, a message feed, the project pipeline, champion and challenger template metrics, failure clusters, trends and alerts. It shows the status.json published next to it and refreshes every minute. Without one it runs a clearly labelled simulated demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root,:root[data-theme="light"],:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0d12;--panel:#0f1219;--panel-2:#141924;--line:#1d2330;--line-2:#2a3244;--text:#e8edf5;--muted:#8d97aa;--dim:#5b6476;--accent:#3de0ff;--ok:#3ddc84;--warn:#ffb020;--err:#ff4d5e;--prop:#a78bfa;--radius:10px;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:40px}
+h1,h2,h3{font-family:var(--sans);font-weight:600;margin:0;letter-spacing:-0.01em}
+h2{font-size:15px}
+a{color:var(--accent);text-underline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono)}
+.btn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--panel-2);cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+section{margin-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<style>
+.topbar{position:relative;z-index:5;background:rgba(11,13,18,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+@media (min-width:760px){.topbar{position:sticky;top:0}}
+.topbar-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-right:auto}
+.brand h1{font-size:19px;font-weight:700}
+.logo{width:22px;height:22px;border-radius:6px;border:2px solid var(--accent);position:relative}
+.logo::after{content:"";position:absolute;inset:4px;border-radius:2px;background:var(--accent)}
+.mode{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--warn);color:var(--warn)}
+.mode.real{border-color:var(--ok);color:var(--ok)}
+.mode.stale{border-color:var(--err);color:var(--err)}
+.mode.loading{border-color:var(--line-2);color:var(--muted)}
+.tb-stats{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.tb-item{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:100%}
+.tb-k{font-size:11px;color:var(--muted)}
+.tb-v{overflow-wrap:anywhere;font-size:14px;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid currentColor;width:max-content}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.running{color:var(--ok)}
+.pill.running::before{animation:blink 1.2s ease-in-out infinite}
+.pill.idle{color:var(--muted)}
+.pill.paused{color:var(--warn)}
+.pill.error{color:var(--err)}
+@keyframes blink{50%{opacity:0.25}}
+.budget{min-width:200px}
+.budget-bar{display:flex;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:3px}
+.budget-bar span{display:block;height:100%;transition:width 0.6s ease}
+.budget-bar [hidden]{display:none}
+.b-day{background:var(--ok)}
+.b-sdk{background:var(--accent)}
+.b-api{background:#c9d3e3}
+.budget-legend{display:flex;gap:10px;font-size:11px;color:var(--muted);margin-top:3px;flex-wrap:wrap}
+.budget-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+</style>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <h1>Kraft Lab</h1>
+      <span id="modeLabel" class="mode loading num">Loading status.json</span>
+    </div>
+    <div class="tb-stats">
+      <div class="tb-item"><span class="tb-k">Loop</span><span id="loopPill" class="pill idle">idle</span></div>
+      <div class="tb-item"><span class="tb-k">Phase</span><span id="phaseVal" class="tb-v">–</span></div>
+      <div class="tb-item"><span class="tb-k">Cycle</span><span id="cycleVal" class="tb-v mono">–</span></div>
+      <div class="tb-item"><span class="tb-k">Next run in</span><span id="countdownVal" class="tb-v num">–</span></div>
+      <div class="tb-item budget">
+        <span class="tb-k"><span id="budgetLabel">Budget today</span> <span id="budgetText" class="num">–</span></span>
+        <div class="budget-bar" role="img" id="budgetBar" aria-label="Budget used today">
+          <span class="b-day" id="budgetDay" style="width:0%"></span>
+          <span class="b-sdk" id="budgetSdk" style="width:0%"></span>
+          <span class="b-api" id="budgetApi" style="width:0%"></span>
+        </div>
+        <div id="monthBudget" hidden>
+          <span class="tb-k"><span id="monthLabel">Month</span> <span id="monthText" class="num">–</span></span>
+          <div class="budget-bar" role="img" id="monthBar" aria-label="Budget used this month">
+            <span class="b-sdk" id="monthSdk" style="width:0%"></span>
+            <span class="b-api" id="monthApi" style="width:0%"></span>
+          </div>
+        </div>
+        <div class="budget-legend"><span><i style="background:var(--accent)"></i>Agent SDK credit <b id="budgetSdkVal" class="num">–</b></span><span><i style="background:#c9d3e3"></i>API <b id="budgetApiVal" class="num">–</b></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- Hero: swarm graph + live feed -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:1000px){.hero{grid-template-columns:minmax(0,1fr) minmax(300px,380px)}}
+.graph-body{display:grid;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1280px){.graph-body{grid-template-columns:minmax(0,1fr) 230px}}
+.graph-wrap{position:relative;min-width:0;background-image:radial-gradient(circle at 50% 50%,rgba(61,224,255,0.06),transparent 60%)}
+#swarm{display:block;width:100%;height:340px}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.edge{fill:none;stroke:var(--line-2);stroke-width:1.2}
+.edge.on{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 7;animation:flow 0.9s linear infinite}
+.edge.handoff{stroke-opacity:0.7}
+.edge.handoff.on{stroke:var(--prop)}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.node{cursor:pointer;outline:none}
+.node .hit{fill:transparent}
+.node .core{fill:var(--panel-2);stroke:var(--dim);stroke-width:1.5;transition:stroke 0.3s,fill 0.3s}
+.node .halo{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.node .glyph{fill:var(--muted);font-family:var(--sans);font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.node .lbl{fill:var(--text);font-family:var(--sans);font-size:11px;text-anchor:middle;pointer-events:none}
+.node .sub{fill:var(--muted);font-family:var(--sans);font-size:10px;text-anchor:middle;pointer-events:none}
+.node.s-working .core{stroke:var(--accent);fill:#0f2630}
+.node.s-working .glyph{fill:var(--accent)}
+.node.s-working .halo{animation:pulse 1.6s ease-out infinite}
+.node.s-done .core{stroke:var(--ok)}
+.node.s-done .glyph{fill:var(--ok)}
+.node.s-error .core{stroke:var(--err);fill:#2a1015}
+.node.s-error .glyph{fill:var(--err)}
+.node.s-error .halo{stroke:var(--err);animation:pulse 0.9s ease-out infinite}
+.node.sel .core{stroke-width:3}
+.node:focus-visible .core{stroke:#fff;stroke-width:3}
+@keyframes pulse{0%{opacity:0.7;transform:scale(0.9)}100%{opacity:0;transform:scale(1.7)}}
+.detail{border-top:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (min-width:1280px){.detail{border-top:0;border-left:1px solid var(--line)}}
+.detail h3{font-size:16px;overflow-wrap:anywhere}
+.detail dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:13px}
+.detail dt{color:var(--muted)}
+.detail dd{margin:0;overflow-wrap:anywhere}
+.status-tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.st-working{color:var(--accent)}
+.st-idle{color:var(--muted)}
+.st-done{color:var(--ok)}
+.st-error{color:var(--err)}
+.feed{display:flex;flex-direction:column}
+.feed-list{list-style:none;margin:0;padding:4px 0;height:min(56vh,560px);min-height:320px;overflow:auto;font-family:var(--mono);font-size:12px}
+.feed-list li{display:grid;grid-template-columns:62px 92px minmax(0,1fr);gap:8px;padding:5px 14px;border-left:2px solid transparent}
+.feed-list li.fresh{animation:fresh 1.2s ease-out}
+@keyframes fresh{from{background:rgba(61,224,255,0.12)}to{background:transparent}}
+.feed-list .t{color:var(--dim)}
+.feed-list .a{color:var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.feed-list .m{color:var(--text);overflow-wrap:anywhere}
+.feed-list li.lv-warn{border-left-color:var(--warn)}
+.feed-list li.lv-warn .m{color:var(--warn)}
+.feed-list li.lv-alert{border-left-color:var(--err)}
+.feed-list li.lv-alert .m{color:var(--err)}
+@media (max-width:520px){.feed-list li{grid-template-columns:56px minmax(0,1fr)}.feed-list .m{grid-column:1/-1}}
+.live-dot{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.live-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:blink 1.2s ease-in-out infinite}
+.live-dot.still::before{background:var(--dim);animation:none}
+.live-dot.stale::before{background:var(--err);animation:none}
+</style>
+<section class="hero" aria-label="Agent swarm">
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Agent swarm</h2>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--accent)"></i>working</span>
+        <span><i style="background:var(--dim)"></i>idle</span>
+        <span><i style="background:var(--ok)"></i>done</span>
+        <span><i style="background:var(--err)"></i>error</span>
+        <span><i style="background:var(--prop)"></i>handoff</span>
+      </div>
+    </div>
+    <div class="graph-body">
+      <div class="graph-wrap"><svg id="swarm" role="group" aria-label="Swarm graph: Director in the center, role agents around it. Select a node for details."></svg></div>
+      <aside class="detail" id="detail" aria-live="polite"></aside>
+    </div>
+  </div>
+  <div class="panel feed">
+    <div class="panel-head"><h2>Message board</h2><span class="live-dot" id="feedState">loading</span></div>
+    <ol class="feed-list" id="feed" aria-label="Event feed, newest first"></ol>
+  </div>
+</section>
+
+<!-- KPI row -->
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.kpi{padding:14px}
+.kpi-k{font-size:12px;color:var(--muted)}
+.kpi-v{overflow-wrap:anywhere;font-size:28px;font-weight:600;letter-spacing:-0.02em;margin-top:4px;line-height:1.1}
+.kpi-v small{font-size:15px;color:var(--muted);font-weight:500}
+.kpi-s{font-size:12px;color:var(--muted);margin-top:4px}
+.kpi.accent .kpi-v{color:var(--accent)}
+</style>
+<section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+<!-- Pipeline board -->
+<style>
+.board{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;padding:12px}
+.col{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.col-h{display:flex;justify-content:space-between;font-size:13px;font-weight:600;padding:2px 4px}
+.col-h span{color:var(--muted);font-weight:500}
+.card{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;display:flex;flex-direction:column;gap:5px;font-size:12px;min-width:0;overflow-wrap:anywhere}
+.card.moved{animation:moved 1.4s ease-out}
+@keyframes moved{from{border-color:var(--accent);box-shadow:0 0 0 2px rgba(61,224,255,0.25)}to{border-color:var(--line);box-shadow:none}}
+.card-top{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.card-id{overflow-wrap:anywhere;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.card-title{font-size:13px;font-weight:600;color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}
+.tag.v{font-family:var(--mono)}
+.res{white-space:nowrap;font-size:11px;font-weight:600}
+.res.pass{color:var(--ok)}
+.res.fail{color:var(--err)}
+.res.run{color:var(--accent)}
+.res.none{color:var(--muted)}
+.res.stop{color:var(--warn)}
+.fails{color:var(--err);font-size:11px}
+.empty{color:var(--dim);font-size:12px;padding:4px}
+</style>
+<section class="panel" aria-label="Pipeline">
+  <div class="panel-head"><h2>Pipeline</h2><span class="muted" id="pipeSummary"></span></div>
+  <div class="board" id="board"></div>
+</section>
+
+<!-- Challengers table -->
+<style>
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.chs{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.chs-testing{color:var(--accent)}
+.chs-passed{color:var(--ok)}
+.chs-failed{color:var(--err)}
+.chs-awaiting_approval{color:var(--prop)}
+.chs-applied{color:var(--ok)}
+.chs-rolled_back{color:var(--warn)}
+.cmp{display:grid;grid-template-columns:54px minmax(80px,1fr) 40px;gap:3px 8px;align-items:center;font-size:12px;min-width:200px}
+.cmp .bar{height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.cmp .bar span{display:block;height:100%;border-radius:4px;transition:width 0.6s ease}
+.bar-ch{background:var(--prop)}
+.bar-champ{background:var(--accent);opacity:0.55}
+.guard{display:flex;flex-direction:column;gap:2px;font-size:12px}
+.g-ok{color:var(--ok)}
+.g-bad{color:var(--err)}
+.kind-big{color:var(--prop);font-weight:600}
+</style>
+<section class="panel" aria-label="Challengers">
+  <div class="panel-head"><h2>Challengers</h2><span class="muted" id="chSummary"></span></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Id</th><th>Template</th><th>Size</th><th>Status</th><th>V1CS vs champion</th><th>Guardrails</th><th>Diff summary</th></tr></thead>
+      <tbody id="chBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Failure clusters + trend -->
+<style>
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.clusters{padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+.cl-row{overflow-wrap:anywhere;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:13px}
+.cl-meta{color:var(--muted);font-size:12px;white-space:nowrap}
+.cl-bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.cl-bar span{display:block;height:100%;background:var(--warn);border-radius:4px;transition:width 0.6s ease}
+.tr-up{color:var(--err)}
+.tr-down{color:var(--ok)}
+.tr-flat{color:var(--muted)}
+.trend-wrap{padding:8px 10px 12px}
+#trend{display:block;width:100%;height:240px}
+.tr-grid{stroke:var(--line);stroke-width:1}
+.tr-axis{fill:var(--muted);font-family:var(--sans);font-size:11px}
+.tr-line{fill:none;stroke:var(--accent);stroke-width:2}
+.tr-area{fill:rgba(61,224,255,0.08)}
+.tr-pt{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.tr-mark{stroke:var(--prop);stroke-width:1;stroke-dasharray:3 4}
+.tr-mark-l{fill:var(--prop);font-family:var(--mono);font-size:11px}
+</style>
+<section class="split" aria-label="Quality">
+  <div class="panel">
+    <div class="panel-head"><h2>Failure clusters</h2><span class="muted" id="clSummary"></span></div>
+    <div class="clusters" id="clusters"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>V1CS rate by day</h2><span class="muted">dashed lines mark template changes</span></div>
+    <div class="trend-wrap"><svg id="trend" role="img" aria-label="Line chart of V1 clean success rate by day"></svg></div>
+  </div>
+</section>
+
+<!-- Alerts + connect -->
+<style>
+.alerts{list-style:none;margin:0;padding:6px 0}
+.alerts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.alerts li:last-child{border-bottom:0}
+.ak{font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;height:max-content;white-space:nowrap}
+.ak-big_change{color:var(--prop)}
+.ak-rollback{color:var(--warn)}
+.ak-budget{color:var(--err)}
+.am{overflow-wrap:anywhere}
+.at{font-size:12px;color:var(--muted);grid-column:2;overflow-wrap:anywhere}
+.at a{display:inline-flex;align-items:center;min-height:44px}
+.connect{padding:14px;display:flex;flex-direction:column;gap:12px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:110px;border:1.5px dashed var(--line-2);border-radius:8px;padding:14px;text-align:center;cursor:pointer;color:var(--muted)}
+.drop.over{border-color:var(--accent);color:var(--text);background:rgba(61,224,255,0.05)}
+.drop strong{color:var(--text)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#paste{width:100%;min-height:110px;resize:vertical;background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:10px;font-family:var(--mono);font-size:12px}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn.primary{border-color:var(--accent);color:var(--accent)}
+#connectMsg{font-size:13px;min-height:20px}
+#connectMsg.ok{color:var(--ok)}
+#connectMsg.bad{color:var(--err)}
+</style>
+<section class="split" aria-label="Alerts and data">
+  <div class="panel">
+    <div class="panel-head"><h2>Alerts</h2><span class="muted" id="alertSummary"></span></div>
+    <ul class="alerts" id="alerts"></ul>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Load another status.json</h2><span class="muted">replaces live updates until you reload</span></div>
+    <div class="connect">
+      <label class="drop" id="drop">
+        <strong>Drop status.json here</strong>
+        <span>or tap to choose a file</span>
+        <input type="file" id="fileIn" accept=".json,application/json">
+      </label>
+      <label for="paste" class="muted" style="font-size:13px">Or paste the JSON</label>
+      <textarea id="paste" spellcheck="false" placeholder='{ "updated_at": "...", "loop": { ... } }'></textarea>
+      <div class="row-btns">
+        <button class="btn primary" id="loadPaste" type="button">Load pasted JSON</button>
+        <button class="btn" id="useDemo" type="button">Use demo data</button>
+        <button class="btn" id="copySample" type="button">Copy sample status.json</button>
+      </div>
+      <div id="connectMsg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+  // ---------- constants ----------
+  const ROLE_ORDER = ['director', 'persona', 'interviewer', 'builder', 'grader', 'analyst', 'proposer', 'verifier'];
+  const ROLE_LABEL = { director: 'Director', persona: 'Persona', interviewer: 'Interviewer', builder: 'Builder', grader: 'Grader', analyst: 'Analyst', proposer: 'Proposer', verifier: 'Verifier' };
+  const ROLE_GLYPH = { director: 'Dr', persona: 'Pe', interviewer: 'In', builder: 'B', grader: 'Gr', analyst: 'An', proposer: 'Pr', verifier: 'Ve' };
+  const STAGES = ['persona', 'interview', 'master_prompt', 'build', 'grade', 'done'];
+  const STAGE_LABEL = { persona: 'Persona', interview: 'Interview', master_prompt: 'Master prompt', build: 'Build', grade: 'Grade', done: 'Done' };
+  const DOMAIN_LABEL = { web_app: 'web app', web_game: 'web game', saas: 'SaaS' };
+  const PHASE_LABEL = { generate: 'Generate personas', interview: 'Interview', build: 'Build', grade: 'Grade', analyze: 'Analyze', propose: 'Propose', eval: 'Offline eval', apply: 'Apply', rollback: 'Rollback' };
+  const LOOP_STATES = ['running', 'idle', 'paused', 'error'];
+  const AGENT_STATES = ['idle', 'working', 'done', 'error'];
+  const CH_STATUS = ['testing', 'passed', 'failed', 'awaiting_approval', 'applied', 'rolled_back'];
+  const CH_STATUS_LABEL = { testing: 'testing', passed: 'passed', failed: 'failed', awaiting_approval: 'awaiting approval', applied: 'applied', rolled_back: 'rolled back' };
+  const ALERT_LABEL = { big_change: 'needs approval', rollback: 'rollback', budget: 'budget', other: 'alert' };
+  const STATUS_URL = 'status.json';
+  const POLL_MS = 60000;
+  const FETCH_TIMEOUT_MS = 15000;
+
+  const PERSONAS = ['Maya, beginner', 'Dev, indie hacker', 'Priya, teacher', 'Leo, student', 'Sam, shop owner', 'Ana, nurse', 'Kenji, designer', 'Rosa, retiree', 'Omar, PM', 'Jules, streamer'];
+  const BRIEFS = {
+    web_app: ['Habit tracker', 'Recipe planner', 'Study timer', 'Bill splitter', 'Plant care log', 'Reading list'],
+    web_game: ['Daily word ladder', 'Pixel dungeon run', 'Trivia sprint', 'Snake remix', 'Cycling quiz', 'Memory match'],
+    saas: ['Invoice reminders', 'Client portal', 'Booking page', 'Feedback inbox', 'Team standup bot', 'Waitlist manager']
+  };
+  const FAIL_CATS = [
+    { c: 'missing data storage decision', w: 5 },
+    { c: 'auth flow unspecified', w: 3 },
+    { c: 'no acceptance tests', w: 3 },
+    { c: 'scope too large for v1', w: 2 },
+    { c: 'ambiguous game rules', w: 2 },
+    { c: 'missing error states', w: 1 }
+  ];
+  const PROPOSALS = [
+    ['small', 'Ask one explicit question about where user data lives (local, Supabase, none)'],
+    ['small', 'Add a "done means" checklist to the end of the master prompt'],
+    ['small', 'Require sign-in method choice before feature list'],
+    ['big', 'Split master prompt into milestones with acceptance tests per milestone'],
+    ['small', 'Add empty, loading and error states section to every screen spec'],
+    ['big', 'Add a rules-and-win-condition block for every game brief'],
+    ['small', 'Cap v1 at 5 screens and push extras to a later list']
+  ];
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // ---------- helpers ----------
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+  function num(v, d) {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : (d === undefined ? 0 : d);
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  // Null means "not reported". It is shown as a dash, never as zero.
+  function numOrNull(v) {
+    if (typeof v === 'string' && v.trim() !== '') v = Number(v);
+    return typeof v === 'number' && Number.isFinite(v) ? v : null;
+  }
+  function posOrNull(v) { const n = numOrNull(v); return n !== null && n >= 0 ? n : null; }
+  function rateOrNull(v) { const n = numOrNull(v); return n !== null && n >= 0 && n <= 1 ? n : null; }
+  function show(v) { return v == null ? '–' : v; }
+  function label(map, k) { return Object.prototype.hasOwnProperty.call(map, k) ? map[k] : k; }
+  function pctText(r) { return r == null ? '–' : Math.round(num(r) * 100) + '%'; }
+  function usd(v) { return v == null ? '–' : '$' + num(v).toFixed(2); }
+  function oneOf(v, list, d) { return list.indexOf(v) >= 0 ? v : d; }
+  function str(v, d) { return typeof v === 'string' ? v : (typeof v === 'number' ? String(v) : (d || '')); }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function randInt(a, b) { return Math.floor(rand(a, b + 1)); }
+  function iso(t) { return new Date(t).toISOString(); }
+  function fmtTime(s) {
+    const d = new Date(s);
+    if (isNaN(d.getTime())) return '--:--:--';
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  }
+  function fmtDay(s) {
+    const d = new Date(s);
+    return isNaN(d.getTime()) ? '–' : d.toLocaleDateString([], { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  }
+  function fmtStamp(s) {
+    const d = new Date(s);
+    return isNaN(d.getTime()) ? '–' : d.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+  }
+  // Real events can be days old or carry only a date (midnight UTC): show the day then, not a made-up time.
+  function fmtEvent(s) {
+    if (mode === 'demo') return fmtTime(s);
+    return /T00:00:00(\.0+)?Z$/.test(s) || dayStr(s) !== reportDay() ? fmtDay(s) : fmtTime(s);
+  }
+  // Ages go stale between reports, so real data shows the moment itself.
+  function fmtWhen(s) { return mode === 'demo' ? fmtTime(s) + ' · ' + fmtAgo(s) : fmtStamp(s); }
+  function fmtTokens(n) {
+    if (n == null) return '–';
+    n = num(n);
+    if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+    if (n >= 1e3) return Math.round(n / 1e3) + 'k';
+    return String(Math.round(n));
+  }
+  function fmtAgo(s) {
+    const t = new Date(s).getTime();
+    if (!Number.isFinite(t)) return '–';
+    if (t > Date.now() + 120000) return 'at ' + fmtStamp(s);
+    const sec = Math.max(0, Math.round((Date.now() - t) / 1000));
+    if (sec < 60) return sec + 's ago';
+    if (sec < 3600) return Math.floor(sec / 60) + 'm ago';
+    if (sec < 172800) return Math.floor(sec / 3600) + 'h ago';
+    return Math.floor(sec / 86400) + 'd ago';
+  }
+  // Only GitHub addresses become links. Anything else is shown as plain text.
+  function safeHref(u) {
+    if (typeof u !== 'string' || !/^https:\/\/github\.com\//.test(u)) return null;
+    try { const p = new URL(u); return p.origin === 'https://github.com' && !p.username && !p.password ? p.href : null; } catch (e) { return null; }
+  }
+  function wilson(p, n) {
+    if (!n) return [0, 0];
+    const z = 1.96, z2 = z * z;
+    const den = 1 + z2 / n;
+    const center = (p + z2 / (2 * n)) / den;
+    const margin = z * Math.sqrt(p * (1 - p) / n + z2 / (4 * n * n)) / den;
+    return [clamp(center - margin, 0, 1), clamp(center + margin, 0, 1)];
+  }
+  // Days are UTC everywhere, like the loop's own records.
+  function dayStr(t) {
+    const d = new Date(t);
+    return isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10);
+  }
+  // The day the numbers are about: the day of the report, which may not be today.
+  function reportDay() { return (mode === 'real' && dayStr(state.updated_at)) || dayStr(Date.now()); }
+  function reportIsToday() { return reportDay() === dayStr(Date.now()); }
+  function shortDate(s) {
+    const d = new Date(s + 'T12:00:00');
+    if (isNaN(d.getTime())) return str(s);
+    return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+  }
+  function weightedCat() {
+    const total = FAIL_CATS.reduce((a, b) => a + b.w, 0);
+    let r = Math.random() * total;
+    for (const f of FAIL_CATS) { r -= f.w; if (r <= 0) return f.c; }
+    return FAIL_CATS[0].c;
+  }
+  function humanFail(f) { return str(f).replace(/_/g, ' '); }
+  // Writes only when the markup changed, so a refresh does not flicker or lose focus and scroll.
+  const lastHtml = new WeakMap();
+  function setHTML(node, html) {
+    if (lastHtml.get(node) === html) return;
+    lastHtml.set(node, html);
+    node.innerHTML = html;
+  }
+
+  // ---------- state ----------
+  let mode = 'loading';      // loading | demo | real
+  let origin = 'live';       // where real data came from: live | file
+  let live = true;           // false once the user picked demo data or loaded a file
+  let stale = false;         // the last refresh failed, the data on screen is older
+  let liveKey = '';
+  let pollTimer = null;
+  let renderedDay = '';
+  let state = null;
+  let sim = null;
+  let selectedId = 'director-1';
+  let demoTimer = null;
+  let prevStages = Object.create(null);
+  let lastTopEvent = '';
+
+  // ---------- demo generator ----------
+  function makeDemo() {
+    const now = Date.now();
+    const today = dayStr(now);
+    sim = {
+      tick: 0, nextP: 118, nextCh: 32, nextPr: 43, passes: 28, total: 45, champTrue: 0.63,
+      todayPasses: 7, todayN: 11, todayCost: 8.9,
+      buildLeft: {}, flash: {}, lastHit: {}, chTrue: { 'ch-031': 0.74 }, chPasses: { 'ch-031': 9 },
+      proposerBusy: 0, analystBusy: 0, verifierBusy: 0, phaseOverride: null, cycleNum: 1, budgetAlerted: false, pausedTicks: 0
+    };
+    const ci = wilson(28 / 45, 45);
+    const s = {
+      updated_at: iso(now),
+      loop: { state: 'running', cycle_id: 'c-' + today + '-01', phase: 'build', started_at: iso(now - 4 * 60000), next_run_at: iso(now + 7 * 60000 + 30000) },
+      budget: { day_cap_usd: 13, spent_today_usd: 4.1, sdk_credit_used_usd: 3.3, api_used_usd: 0.8, month_spent_usd: 61.2, month_sdk_credit_usd: 100 },
+      champion: { template_version: 'v14', v1cs_rate: 28 / 45, ci_low: ci[0], ci_high: ci[1], n: 45 },
+      challengers: [
+        { id: 'ch-031', template_version: 'v15a', kind: 'small', status: 'testing', v1cs_rate: 0.75, n: 12, diff_summary: 'Ask one explicit question about where user data lives (local, Supabase, none)', guardrails: { scope_ok: true, prompt_length_change_pct: 3, interview_questions_delta: 1 } },
+        { id: 'ch-030', template_version: 'v14c', kind: 'big', status: 'awaiting_approval', v1cs_rate: 0.8, n: 20, diff_summary: 'Restructure master prompt into milestones with acceptance tests per milestone', guardrails: { scope_ok: true, prompt_length_change_pct: 18, interview_questions_delta: 0 } },
+        { id: 'ch-029', template_version: 'v14b', kind: 'small', status: 'failed', v1cs_rate: 0.55, n: 20, diff_summary: 'Merge audience and goal questions to shorten the interview', guardrails: { scope_ok: true, prompt_length_change_pct: -6, interview_questions_delta: -2 } },
+        { id: 'ch-027', template_version: 'v14a', kind: 'small', status: 'rolled_back', v1cs_rate: 0.54, n: 24, diff_summary: 'Add a default tech stack line (React + Vite) to every prompt', guardrails: { scope_ok: false, prompt_length_change_pct: 2, interview_questions_delta: 0 } }
+      ],
+      agents: [
+        { id: 'director-1', role: 'director', status: 'working', task: '', project_id: null, started_at: iso(now - 240000), tokens: 41000, cost_usd: 0.09 },
+        { id: 'persona-1', role: 'persona', status: 'idle', task: '', project_id: null, started_at: iso(now), tokens: 12000, cost_usd: 0.03 },
+        { id: 'interviewer-1', role: 'interviewer', status: 'idle', task: '', project_id: null, started_at: iso(now), tokens: 64000, cost_usd: 0.15 },
+        { id: 'builder-1', role: 'builder', status: 'idle', task: '', project_id: null, started_at: iso(now), tokens: 0, cost_usd: 0 },
+        { id: 'builder-2', role: 'builder', status: 'idle', task: '', project_id: null, started_at: iso(now), tokens: 0, cost_usd: 0 },
+        { id: 'builder-3', role: 'builder', status: 'idle', task: '', project_id: null, started_at: iso(now), tokens: 0, cost_usd: 0 },
+        { id: 'builder-4', role: 'builder', status: 'idle', task: '', project_id: null, started_at: iso(now), tokens: 0, cost_usd: 0 },
+        { id: 'grader-1', role: 'grader', status: 'idle', task: '', project_id: null, started_at: iso(now), tokens: 22000, cost_usd: 0.05 },
+        { id: 'analyst-1', role: 'analyst', status: 'idle', task: '', project_id: null, started_at: iso(now), tokens: 9000, cost_usd: 0.02 },
+        { id: 'proposer-1', role: 'proposer', status: 'idle', task: '', project_id: null, started_at: iso(now), tokens: 15000, cost_usd: 0.04 },
+        { id: 'verifier-1', role: 'verifier', status: 'idle', task: '', project_id: null, started_at: iso(now), tokens: 30000, cost_usd: 0.07 }
+      ],
+      projects: [],
+      failure_clusters: [
+        { category: 'missing data storage decision', count: 5, share: 0, trend: 'up' },
+        { category: 'auth flow unspecified', count: 3, share: 0, trend: 'flat' },
+        { category: 'no acceptance tests', count: 3, share: 0, trend: 'down' },
+        { category: 'scope too large for v1', count: 2, share: 0, trend: 'flat' },
+        { category: 'ambiguous game rules', count: 1, share: 0, trend: 'flat' }
+      ],
+      metrics_history: [],
+      events: [],
+      alerts: [
+        { t: iso(now - 50 * 60000), kind: 'big_change', msg: 'ch-030 (v14c, big change) beat champion 80% vs 62% on n=20. Needs founder approval before it can ship.', link: 'https://github.com/gijupark/kraft-lab/pull/41' },
+        { t: iso(now - 26 * 3600000), kind: 'rollback', msg: 'Rolled back v14a: V1CS fell 9 points over 24 live projects. Champion restored to v14.', link: 'https://github.com/gijupark/kraft-lab/pull/38' }
+      ]
+    };
+    const hist = [['v13', 0.55, 10, 12.4], ['v13', 0.52, 12, 12.9], ['v13', 0.58, 12, 12.1], ['v14', 0.6, 11, 11.8], ['v14', 0.63, 12, 12.6], ['v14', 0.64, 13, 12.2]];
+    hist.forEach((h, i) => {
+      s.metrics_history.push({ date: dayStr(now - (6 - i) * 86400000), template_version: h[0], v1cs_rate: h[1], n: h[2], cost_usd: h[3] });
+    });
+    s.metrics_history.push({ date: today, template_version: 'v14', v1cs_rate: 7 / 11, n: 11, cost_usd: 4.1 });
+
+    // seed projects across stages
+    const seed = [
+      ['p-117', 'persona'], ['p-116', 'interview'], ['p-115', 'interview'], ['p-114', 'master_prompt'],
+      ['p-113', 'build'], ['p-112', 'build'], ['p-111', 'build'], ['p-110', 'grade'],
+      ['p-109', 'done', true], ['p-108', 'done', false], ['p-107', 'done', true], ['p-106', 'done', true]
+    ];
+    seed.forEach(([id, stage, pass], i) => {
+      const domain = ['web_app', 'web_game', 'saas'][i % 3];
+      const p = {
+        id, persona: PERSONAS[i % PERSONAS.length], domain, brief_title: BRIEFS[domain][i % BRIEFS[domain].length], stage,
+        v1cs: stage === 'done' ? !!pass : null, failures: stage === 'done' && !pass ? ['missing_data_storage_decision'] : [],
+        cost_usd: stage === 'done' ? rand(0.8, 1.6) : (STAGES.indexOf(stage) >= 3 ? rand(0.3, 0.9) : rand(0.02, 0.2)),
+        template_version: i === 2 || i === 5 ? 'v15a' : 'v14'
+      };
+      if (stage === 'build') sim.buildLeft[id] = randInt(2, 5);
+      s.projects.push(p);
+    });
+
+    const ev = [
+      [-180, 'director', 'info', 'Cycle started with champion v14, 4 builders, cap $13/day'],
+      [-160, 'persona', 'info', 'Created 6 personas: 2 web app, 2 web game, 2 SaaS'],
+      [-140, 'interviewer', 'info', 'p-111 interview finished in 9 questions via Kraft connector'],
+      [-120, 'builder-1', 'info', 'Claude Code build started for p-111 in sandbox'],
+      [-95, 'grader', 'warn', 'p-108 failed: missing data storage decision (major)'],
+      [-80, 'analyst', 'info', 'Cluster "missing data storage decision" now 36% of failures, rising'],
+      [-60, 'verifier', 'info', 'ch-031 offline eval 12/20 replays, 75% V1CS so far'],
+      [-40, 'builder-3', 'info', 'Claude Code build started for p-113 in sandbox'],
+      [-20, 'director', 'info', 'Budget check: $4.10 of $13.00 used today']
+    ];
+    ev.forEach(e => s.events.unshift({ t: iso(now + e[0] * 1000), agent: e[1], level: e[2], msg: e[3] }));
+    state = s;
+    recomputeClusters();
+    syncAgents();
+  }
+
+  function addEvent(agent, level, msg) {
+    state.events.unshift({ t: iso(Date.now()), agent, level, msg });
+    if (state.events.length > 60) state.events.length = 60;
+    sim.flash[agent] = Date.now();
+  }
+  function agentById(id) { return state.agents.find(a => a.id === id); }
+  function recomputeClusters() {
+    const total = state.failure_clusters.reduce((a, c) => a + num(c.count), 0) || 1;
+    state.failure_clusters.forEach(c => { c.share = num(c.count) / total; });
+    state.failure_clusters.sort((a, b) => b.count - a.count);
+  }
+  function champRefresh() {
+    const p = sim.total ? sim.passes / sim.total : 0;
+    const ci = wilson(p, sim.total);
+    state.champion.v1cs_rate = p;
+    state.champion.ci_low = ci[0];
+    state.champion.ci_high = ci[1];
+    state.champion.n = sim.total;
+  }
+  function testingChallenger() { return state.challengers.find(c => c.status === 'testing'); }
+
+  function newProject() {
+    const domain = pick(['web_app', 'web_game', 'saas']);
+    const ch = testingChallenger();
+    return {
+      id: 'p-' + (sim.nextP++), persona: pick(PERSONAS), domain, brief_title: pick(BRIEFS[domain]), stage: 'persona',
+      v1cs: null, failures: [], cost_usd: 0.02,
+      template_version: ch && Math.random() < 0.35 ? ch.template_version : state.champion.template_version
+    };
+  }
+
+  function syncAgents() {
+    const s = state;
+    const now = Date.now();
+    const byStage = st => s.projects.filter(p => p.stage === st);
+    const setA = (id, status, task, pid) => {
+      const a = agentById(id);
+      if (!a) return;
+      if (a.status !== status) a.started_at = iso(now);
+      a.status = status;
+      a.task = task;
+      a.project_id = pid || null;
+    };
+    // builders: free those whose project left build
+    const builders = s.agents.filter(a => a.role === 'builder');
+    builders.forEach(b => {
+      const p = b.project_id && s.projects.find(x => x.id === b.project_id);
+      if (!p || p.stage !== 'build') { if (b.status !== 'error') { b.project_id = null; } }
+    });
+    byStage('build').forEach(p => {
+      if (builders.some(b => b.project_id === p.id)) return;
+      const free = builders.find(b => !b.project_id);
+      if (free) {
+        free.project_id = p.id;
+        free.started_at = iso(now);
+        addEvent(free.id, 'info', 'Claude Code build started for ' + p.id + ' (' + p.brief_title + ') in sandbox');
+        addEvent('interviewer', 'info', 'Handed master prompt for ' + p.id + ' to ' + free.id);
+      }
+    });
+    builders.forEach(b => {
+      if (b.status === 'error') return;
+      const p = b.project_id && s.projects.find(x => x.id === b.project_id);
+      if (p) { b.status = 'working'; b.task = 'Claude Code build: ' + p.brief_title + ' (' + (DOMAIN_LABEL[p.domain] || p.domain) + ')'; }
+      else { b.status = 'idle'; b.task = 'Waiting for a master prompt'; }
+    });
+    const pers = byStage('persona')[0];
+    setA('persona-1', pers ? 'working' : 'idle', pers ? 'Drafting persona ' + pers.persona + ' for ' + pers.id : 'Waiting for next slot', pers && pers.id);
+    const iv = byStage('interview')[0] || byStage('master_prompt')[0];
+    setA('interviewer-1', iv ? 'working' : 'idle', iv ? (iv.stage === 'interview' ? 'Kraft interview with ' + iv.persona + ': ' + iv.brief_title : 'Writing master prompt for ' + iv.brief_title + ' (' + iv.template_version + ')') : 'Waiting for persona', iv && iv.id);
+    const gr = byStage('grade')[0];
+    setA('grader-1', gr ? 'working' : 'idle', gr ? 'Grading build of ' + gr.brief_title + ': tests, blockers, revisions' : 'Waiting for builds', gr && gr.id);
+    setA('analyst-1', sim.analystBusy > 0 ? 'working' : 'idle', sim.analystBusy > 0 ? 'Clustering failures and updating stats' : 'Waiting for graded projects');
+    const ch = testingChallenger();
+    setA('proposer-1', sim.proposerBusy > 0 ? 'working' : 'idle', sim.proposerBusy > 0 ? 'Drafting template fix for top failure cluster' : 'Watching clusters');
+    setA('verifier-1', sim.verifierBusy > 0 && ch ? 'working' : 'idle', sim.verifierBusy > 0 && ch ? 'Offline eval of ' + ch.id + ' (' + ch.template_version + '), ' + ch.n + '/20 replays' : 'No challenger in eval', null);
+
+    // phase
+    let phase = 'generate';
+    if (byStage('interview').length || byStage('master_prompt').length) phase = 'interview';
+    if (byStage('build').length) phase = 'build';
+    if (!byStage('build').length && byStage('grade').length) phase = 'grade';
+    if (sim.analystBusy > 0 && !byStage('build').length) phase = 'analyze';
+    if (sim.proposerBusy > 0) phase = 'propose';
+    if (sim.verifierBusy > 0 && ch && !byStage('build').length) phase = 'eval';
+    if (sim.phaseOverride) { phase = sim.phaseOverride; sim.phaseOverride = null; }
+    s.loop.phase = phase;
+    setA('director-1', s.loop.state === 'running' ? 'working' : (s.loop.state === 'error' ? 'error' : 'idle'),
+      'Cycle ' + s.loop.cycle_id + ', phase ' + (PHASE_LABEL[phase] || phase).toLowerCase() + ', ' + s.agents.filter(a => a.status === 'working').length + ' agents busy');
+  }
+
+  function finishProject(p) {
+    const ch = state.challengers.find(c => c.template_version === p.template_version && c.status === 'testing');
+    const trueRate = ch ? (sim.chTrue[ch.id] || 0.6) : sim.champTrue;
+    const pass = Math.random() < trueRate;
+    p.stage = 'done';
+    p.v1cs = pass;
+    p.cost_usd += rand(0.05, 0.15);
+    sim.analystBusy = 2;
+    if (pass) {
+      p.failures = [];
+      addEvent('grader', 'info', p.id + ' graded: V1 clean success (first build passed, no revisions)');
+    } else {
+      const cat = weightedCat();
+      const cats = [cat];
+      if (Math.random() < 0.3) { const c2 = weightedCat(); if (c2 !== cat) cats.push(c2); }
+      p.failures = cats.map(c => c.replace(/ /g, '_'));
+      cats.forEach(c => {
+        let cl = state.failure_clusters.find(x => x.category === c);
+        if (!cl) { cl = { category: c, count: 0, share: 0, trend: 'flat' }; state.failure_clusters.push(cl); }
+        cl.count++;
+        sim.lastHit[c] = sim.tick;
+      });
+      recomputeClusters();
+      addEvent('grader', 'warn', p.id + ' failed: ' + cats.join(', ') + ' (major)');
+    }
+    if (ch) {
+      ch.n++;
+      sim.chPasses[ch.id] = (sim.chPasses[ch.id] || 0) + (pass ? 1 : 0);
+      ch.v1cs_rate = sim.chPasses[ch.id] / ch.n;
+    } else {
+      sim.passes += pass ? 1 : 0;
+      sim.total++;
+      champRefresh();
+    }
+    sim.todayN++;
+    sim.todayPasses += pass ? 1 : 0;
+    sim.todayCost += p.cost_usd;
+    const today = state.metrics_history[state.metrics_history.length - 1];
+    today.n = sim.todayN;
+    today.v1cs_rate = sim.todayPasses / sim.todayN;
+    today.cost_usd = state.budget.spent_today_usd;
+    today.template_version = state.champion.template_version;
+  }
+
+  function settleChallenger(ch) {
+    const champ = state.champion.v1cs_rate;
+    const g = ch.guardrails || {};
+    const guardOk = g.scope_ok !== false && Math.abs(num(g.prompt_length_change_pct)) <= 25;
+    if (ch.v1cs_rate >= champ + 0.05 && guardOk) {
+      if (ch.kind === 'small') {
+        ch.status = 'applied';
+        const prev = state.champion.template_version;
+        state.champion.template_version = ch.template_version;
+        sim.passes = sim.chPasses[ch.id] || Math.round(ch.v1cs_rate * ch.n);
+        sim.total = ch.n;
+        sim.champTrue = sim.chTrue[ch.id] || sim.champTrue;
+        champRefresh();
+        sim.prevChampion = { version: prev, id: ch.id };
+        sim.phaseOverride = 'apply';
+        addEvent('director', 'info', 'Small fix ' + ch.id + ' auto-applied: champion is now ' + ch.template_version + ' (was ' + prev + ')');
+        const fixed = state.failure_clusters[0];
+        if (fixed) fixed.trend = 'down';
+      } else {
+        ch.status = 'awaiting_approval';
+        addEvent('verifier', 'alert', ch.id + ' (big change) beat champion ' + pctText(ch.v1cs_rate) + ' vs ' + pctText(champ) + '. Sent to founder for approval');
+        state.alerts.unshift({ t: iso(Date.now()), kind: 'big_change', msg: ch.id + ' (' + ch.template_version + ', big change) beat champion ' + pctText(ch.v1cs_rate) + ' vs ' + pctText(champ) + ' on n=' + ch.n + '. Needs founder approval.', link: 'https://github.com/gijupark/kraft-lab/pull/' + (sim.nextPr++) });
+      }
+    } else {
+      ch.status = 'failed';
+      addEvent('verifier', 'warn', ch.id + ' failed offline eval: ' + pctText(ch.v1cs_rate) + ' vs champion ' + pctText(champ) + (guardOk ? '' : ', guardrail breach'));
+    }
+  }
+
+  function demoTick() {
+    const s = state;
+    const now = Date.now();
+    sim.tick++;
+    s.updated_at = iso(now);
+
+    if (s.loop.state === 'paused') {
+      sim.pausedTicks++;
+      if (sim.pausedTicks > 6) {
+        s.budget.spent_today_usd = 0.4; s.budget.sdk_credit_used_usd = 0.32; s.budget.api_used_usd = 0.08;
+        s.loop.state = 'running';
+        sim.budgetAlerted = false;
+        sim.pausedTicks = 0;
+        addEvent('director', 'info', 'Budget window reset (simulated new day). Loop resumed');
+      }
+      syncAgents();
+      return;
+    }
+
+    // builder progress and rare errors
+    s.agents.filter(a => a.role === 'builder').forEach(b => {
+      if (b.status === 'error') {
+        b.status = 'working';
+        addEvent(b.id, 'info', 'Retrying build for ' + b.project_id + ' with fresh sandbox');
+        return;
+      }
+      if (!b.project_id) return;
+      const tok = randInt(8000, 22000);
+      b.tokens += tok;
+      const c = tok * 2.3e-6;
+      b.cost_usd += c;
+      const p = s.projects.find(x => x.id === b.project_id);
+      if (p) p.cost_usd += c;
+      if (Math.random() < 0.035) {
+        b.status = 'error';
+        b.task = 'Sandbox build timed out on ' + b.project_id;
+        addEvent(b.id, 'warn', 'Sandbox timed out on ' + b.project_id + ' after 12 min, will retry');
+        sim.buildLeft[b.project_id] = (sim.buildLeft[b.project_id] || 1) + 2;
+        return;
+      }
+      sim.buildLeft[b.project_id] = (sim.buildLeft[b.project_id] || 1) - 1;
+      if (sim.buildLeft[b.project_id] <= 0 && p) {
+        p.stage = 'grade';
+        addEvent(b.id, 'info', 'Build finished for ' + p.id + ', handing to grader');
+        b.project_id = null;
+      }
+    });
+
+    // advance non-build stages
+    let moves = 0;
+    const order = s.projects.filter(p => ['persona', 'interview', 'master_prompt', 'grade'].indexOf(p.stage) >= 0).reverse();
+    order.forEach(p => {
+      if (moves >= 2 || Math.random() > 0.4) return;
+      moves++;
+      if (p.stage === 'persona') {
+        p.stage = 'interview';
+        addEvent('interviewer', 'info', 'Kraft interview started with ' + p.persona + ' about ' + p.brief_title);
+      } else if (p.stage === 'interview') {
+        p.stage = 'master_prompt';
+        p.cost_usd += rand(0.05, 0.12);
+        addEvent('interviewer', 'info', p.id + ' interview done in ' + randInt(7, 12) + ' questions, writing master prompt (' + p.template_version + ')');
+      } else if (p.stage === 'master_prompt') {
+        const freeBuilder = s.agents.some(a => a.role === 'builder' && !a.project_id && a.status !== 'error');
+        if (!freeBuilder) return;
+        p.stage = 'build';
+        p.cost_usd += rand(0.03, 0.08);
+        sim.buildLeft[p.id] = randInt(3, 6);
+      } else if (p.stage === 'grade') {
+        finishProject(p);
+      }
+    });
+
+    // spawn new projects
+    const active = s.projects.filter(p => p.stage !== 'done');
+    if (active.length < 8 && Math.random() < 0.6) {
+      const np = newProject();
+      s.projects.unshift(np);
+      addEvent('persona', 'info', 'New persona ' + np.persona + ' wants a ' + np.brief_title + ' (' + DOMAIN_LABEL[np.domain] + ', ' + np.template_version + ')');
+    }
+    // trim done
+    const done = s.projects.filter(p => p.stage === 'done');
+    if (done.length > 6) {
+      const drop = new Set(done.slice(6).map(p => p.id));
+      s.projects = s.projects.filter(p => !drop.has(p.id));
+    }
+
+    // analyst
+    if (sim.analystBusy > 0) {
+      sim.analystBusy--;
+      if (sim.analystBusy === 0 && Math.random() < 0.5) {
+        const top = s.failure_clusters[0];
+        if (top) addEvent('analyst', 'info', 'Top cluster "' + top.category + '" is ' + pctText(top.share) + ' of failures (' + top.count + ')');
+      }
+    }
+    // cluster trends decay
+    s.failure_clusters.forEach(c => {
+      const last = sim.lastHit[c.category];
+      if (last !== undefined && sim.tick - last < 8) c.trend = 'up';
+      else if (c.trend === 'up' && (last === undefined || sim.tick - last >= 8)) c.trend = 'flat';
+    });
+
+    // proposer
+    const ch = testingChallenger();
+    if (sim.proposerBusy > 0) {
+      sim.proposerBusy--;
+      if (sim.proposerBusy === 0) {
+        const prop = pick(PROPOSALS);
+        const base = s.champion.template_version.replace(/[a-z]$/i, '');
+        const ver = 'v' + (parseInt(base.replace(/\D/g, ''), 10) + 1) + 'abcdefgh'.charAt(sim.nextCh % 8);
+        const id = 'ch-0' + (sim.nextCh++);
+        const nc = {
+          id, template_version: ver, kind: prop[0], status: 'testing', v1cs_rate: 0, n: 0, diff_summary: prop[1],
+          guardrails: { scope_ok: Math.random() > 0.15, prompt_length_change_pct: prop[0] === 'big' ? randInt(10, 30) : randInt(-5, 6), interview_questions_delta: randInt(-1, 2) }
+        };
+        sim.chTrue[id] = clamp(s.champion.v1cs_rate + rand(-0.12, 0.18), 0.3, 0.92);
+        sim.chPasses[id] = 0;
+        s.challengers.unshift(nc);
+        if (s.challengers.length > 7) s.challengers.length = 7;
+        addEvent('proposer', 'info', 'Drafted ' + id + ' (' + ver + ', ' + prop[0] + '): ' + prop[1]);
+        sim.verifierBusy = 3;
+      }
+    } else if (!ch && Math.random() < 0.25) {
+      sim.proposerBusy = randInt(2, 3);
+      addEvent('proposer', 'info', 'Reading top clusters to draft the next template fix');
+    }
+
+    // verifier offline eval
+    if (ch) {
+      if (Math.random() < 0.5) {
+        sim.verifierBusy = Math.max(sim.verifierBusy, 2);
+        ch.n++;
+        const pass = Math.random() < (sim.chTrue[ch.id] || 0.6);
+        sim.chPasses[ch.id] = (sim.chPasses[ch.id] || 0) + (pass ? 1 : 0);
+        ch.v1cs_rate = sim.chPasses[ch.id] / ch.n;
+        if (ch.n % 4 === 0) addEvent('verifier', 'info', ch.id + ' offline eval ' + ch.n + '/20 replays, ' + pctText(ch.v1cs_rate) + ' V1CS');
+      }
+      if (ch.n >= 20) settleChallenger(ch);
+    }
+    if (sim.verifierBusy > 0) sim.verifierBusy--;
+
+    // rare rollback of an applied challenger
+    const applied = s.challengers.find(c => c.status === 'applied');
+    if (applied && sim.prevChampion && sim.prevChampion.id === applied.id && Math.random() < 0.015) {
+      applied.status = 'rolled_back';
+      s.champion.template_version = sim.prevChampion.version;
+      sim.phaseOverride = 'rollback';
+      addEvent('director', 'alert', 'Rolled back ' + applied.template_version + ': live V1CS dropped below guard band. Champion restored to ' + sim.prevChampion.version);
+      s.alerts.unshift({ t: iso(now), kind: 'rollback', msg: 'Rolled back ' + applied.template_version + ' (' + applied.id + '): V1CS dropped below the guard band. Champion restored to ' + sim.prevChampion.version + '.', link: 'https://github.com/gijupark/kraft-lab/actions' });
+      sim.prevChampion = null;
+    }
+
+    // budget
+    const working = s.agents.filter(a => a.status === 'working').length;
+    const spend = 0.006 * working + 0.004;
+    s.budget.spent_today_usd += spend;
+    s.budget.sdk_credit_used_usd += spend * 0.8;
+    s.budget.api_used_usd += spend * 0.2;
+    s.budget.month_spent_usd += spend;
+    const cap = s.budget.day_cap_usd;
+    if (!sim.budgetAlerted && s.budget.spent_today_usd >= cap * 0.85) {
+      sim.budgetAlerted = true;
+      addEvent('director', 'alert', 'Budget at ' + Math.round(s.budget.spent_today_usd / cap * 100) + '% of daily cap');
+      s.alerts.unshift({ t: iso(now), kind: 'budget', msg: 'Spent ' + usd(s.budget.spent_today_usd) + ' of ' + usd(cap) + ' today. Loop will pause at the cap.', link: '' });
+    }
+    if (s.budget.spent_today_usd >= cap) {
+      s.loop.state = 'paused';
+      addEvent('director', 'alert', 'Daily cap reached. Loop paused');
+    }
+    if (s.alerts.length > 8) s.alerts.length = 8;
+
+    // director heartbeat
+    if (sim.tick % 9 === 0) addEvent('director', 'info', working + ' agents busy, ' + s.projects.filter(p => p.stage !== 'done').length + ' projects in flight, ' + usd(s.budget.spent_today_usd) + ' spent');
+
+    // cycle rollover
+    if (new Date(s.loop.next_run_at).getTime() <= now) {
+      sim.cycleNum++;
+      s.loop.cycle_id = 'c-' + dayStr(now) + '-' + String(sim.cycleNum).padStart(2, '0');
+      s.loop.started_at = iso(now);
+      s.loop.next_run_at = iso(now + 8 * 60000);
+      addEvent('director', 'info', 'Cycle ' + s.loop.cycle_id + ' started (GitHub Actions schedule)');
+    }
+    syncAgents();
+  }
+
+  // ---------- real data normalizer ----------
+  function normalize(d) {
+    if (!d || typeof d !== 'object' || Array.isArray(d)) throw new Error('Top level must be a JSON object.');
+    if (!d.loop || typeof d.loop !== 'object') throw new Error('Missing "loop" object.');
+    const arr = v => Array.isArray(v) ? v.filter(x => x && typeof x === 'object').slice(0, 200) : [];
+    const obj = v => v && typeof v === 'object' ? v : {};
+    const txt = (v, dflt) => str(v, dflt).slice(0, 2000) || dflt || '';
+    const loop = d.loop, b = obj(d.budget), c = obj(d.champion);
+    // A rate without a single graded project is not a score.
+    const scored = x => posOrNull(x.n) === 0 ? null : rateOrNull(x.v1cs_rate);
+    const champRate = scored(c);
+    return {
+      updated_at: txt(d.updated_at),
+      loop: { state: oneOf(loop.state, LOOP_STATES, 'idle'), cycle_id: txt(loop.cycle_id, '–'), phase: txt(loop.phase, '–'), started_at: txt(loop.started_at), next_run_at: txt(loop.next_run_at) },
+      budget: { day_cap_usd: posOrNull(b.day_cap_usd), spent_today_usd: posOrNull(b.spent_today_usd), sdk_credit_used_usd: posOrNull(b.sdk_credit_used_usd), api_used_usd: posOrNull(b.api_used_usd), month_spent_usd: posOrNull(b.month_spent_usd), month_cap_usd: posOrNull(b.month_cap_usd), month_sdk_credit_usd: posOrNull(b.month_sdk_credit_usd) },
+      champion: { template_version: txt(c.template_version, '–'), v1cs_rate: champRate, ci_low: champRate === null ? null : rateOrNull(c.ci_low), ci_high: champRate === null ? null : rateOrNull(c.ci_high), n: posOrNull(c.n) },
+      challengers: arr(d.challengers).map(x => {
+        const g = obj(x.guardrails);
+        return { id: txt(x.id), template_version: txt(x.template_version), kind: oneOf(x.kind, ['small', 'big'], '–'), status: oneOf(x.status, CH_STATUS, 'unknown'), v1cs_rate: scored(x), n: posOrNull(x.n), diff_summary: txt(x.diff_summary), guardrails: { scope_ok: typeof g.scope_ok === 'boolean' ? g.scope_ok : null, prompt_length_change_pct: numOrNull(g.prompt_length_change_pct), interview_questions_delta: numOrNull(g.interview_questions_delta) } };
+      }),
+      agents: arr(d.agents).slice(0, 40).map(x => ({ id: txt(x.id, 'agent'), role: oneOf(x.role, ROLE_ORDER, 'builder'), status: oneOf(x.status, AGENT_STATES, 'idle'), task: txt(x.task), project_id: x.project_id == null ? null : txt(x.project_id), started_at: txt(x.started_at), tokens: posOrNull(x.tokens), cost_usd: posOrNull(x.cost_usd) })),
+      projects: arr(d.projects).map(x => ({ id: txt(x.id), date: txt(x.date).slice(0, 10), persona: txt(x.persona), domain: txt(x.domain), brief_title: txt(x.brief_title), stage: oneOf(x.stage, STAGES, 'persona'), v1cs: typeof x.v1cs === 'boolean' ? x.v1cs : null, failures: Array.isArray(x.failures) ? x.failures.slice(0, 20).map(f => txt(f)).filter(Boolean) : [], cost_usd: posOrNull(x.cost_usd), template_version: txt(x.template_version) })),
+      failure_clusters: arr(d.failure_clusters).map(x => ({ category: txt(x.category), count: num(posOrNull(x.count)), share: rateOrNull(x.share), trend: oneOf(x.trend, ['up', 'down', 'flat'], '–') })),
+      metrics_history: arr(d.metrics_history).map(x => ({ date: txt(x.date).slice(0, 10), template_version: txt(x.template_version), v1cs_rate: scored(x), n: posOrNull(x.n), loops: posOrNull(x.loops), cost_usd: posOrNull(x.cost_usd) })),
+      events: arr(d.events).map(x => ({ t: txt(x.t), agent: txt(x.agent), level: oneOf(x.level, ['info', 'warn', 'alert'], 'info'), msg: txt(x.msg) }))
+        .sort((a, z) => (new Date(z.t).getTime() || 0) - (new Date(a.t).getTime() || 0)).slice(0, 60),
+      alerts: arr(d.alerts).map(x => ({ t: txt(x.t), kind: oneOf(x.kind, ['big_change', 'rollback', 'budget'], 'other'), msg: txt(x.msg), link: txt(x.link) }))
+    };
+  }
+
+  // ---------- DOM refs ----------
+  const el = id => document.getElementById(id);
+  const modeLabel = el('modeLabel');
+  const loopPill = el('loopPill');
+  const phaseVal = el('phaseVal');
+  const cycleVal = el('cycleVal');
+  const countdownVal = el('countdownVal');
+  const budgetText = el('budgetText');
+  const budgetDay = el('budgetDay');
+  const budgetSdk = el('budgetSdk');
+  const budgetApi = el('budgetApi');
+  const budgetSdkVal = el('budgetSdkVal');
+  const budgetApiVal = el('budgetApiVal');
+  const budgetBar = el('budgetBar');
+  const svg = el('swarm');
+  const detail = el('detail');
+  const feed = el('feed');
+  const feedState = el('feedState');
+  const kpis = el('kpis');
+  const board = el('board');
+  const pipeSummary = el('pipeSummary');
+  const chBody = el('chBody');
+  const chSummary = el('chSummary');
+  const clustersEl = el('clusters');
+  const clSummary = el('clSummary');
+  const trendSvg = el('trend');
+  const alertsEl = el('alerts');
+  const alertSummary = el('alertSummary');
+  const drop = el('drop');
+  const fileIn = el('fileIn');
+  const paste = el('paste');
+  const connectMsg = el('connectMsg');
+
+  // ---------- top bar ----------
+  function renderMode() {
+    let text, cls;
+    if (mode === 'loading') { text = 'Loading status.json'; cls = ' loading'; }
+    else if (mode === 'demo') { text = 'Demo data (simulated)'; cls = ''; }
+    else {
+      const ago = dayStr(state.updated_at) ? 'updated ' + fmtAgo(state.updated_at) : 'update time not given';
+      if (origin === 'file') { text = 'Loaded file, ' + ago; cls = ' real'; }
+      else if (stale) { text = 'Real data, stale (refresh failed), ' + ago; cls = ' stale'; }
+      else { text = 'Real data, ' + ago; cls = ' real'; }
+    }
+    if (modeLabel.textContent !== text) modeLabel.textContent = text;
+    modeLabel.className = 'mode num' + cls;
+  }
+  function renderFeedState() {
+    feedState.textContent = mode === 'demo' ? 'streaming (simulated)' : (origin === 'file' ? 'from loaded file' : (stale ? 'stale' : 'from last report'));
+    feedState.className = 'live-dot' + (mode === 'demo' ? '' : (stale ? ' stale' : ' still'));
+  }
+  function share(v, cap) { return v != null && cap ? clamp(v / cap * 100, 0, 100) : 0; }
+  function renderTopbar() {
+    const s = state;
+    renderMode();
+    loopPill.textContent = s.loop.state;
+    loopPill.className = 'pill ' + s.loop.state;
+    phaseVal.textContent = label(PHASE_LABEL, s.loop.phase) || '–';
+    cycleVal.textContent = s.loop.cycle_id || '–';
+    const b = s.budget;
+    const real = mode === 'real';
+    const day = reportDay();
+    const dayName = reportIsToday() ? 'today' : 'on ' + fmtDay(day) + ' (UTC)';
+    el('budgetLabel').textContent = 'Budget ' + dayName;
+    budgetText.textContent = usd(b.spent_today_usd) + ' / ' + usd(b.day_cap_usd);
+    // The demo reports who paid per day. The real report gives that split for the month.
+    const sdkDay = real ? 0 : share(b.sdk_credit_used_usd, b.day_cap_usd);
+    budgetDay.hidden = !real;
+    budgetSdk.hidden = budgetApi.hidden = real;
+    budgetDay.style.width = (real ? share(b.spent_today_usd, b.day_cap_usd) : 0) + '%';
+    budgetSdk.style.width = sdkDay + '%';
+    budgetApi.style.width = (real ? 0 : Math.min(share(b.api_used_usd, b.day_cap_usd), 100 - sdkDay)) + '%';
+    budgetBar.setAttribute('aria-label', 'Spent ' + usd(b.spent_today_usd) + ' of ' + usd(b.day_cap_usd) + ' ' + dayName + '.');
+    el('monthBudget').hidden = !real;
+    if (real) {
+      const cap = b.month_cap_usd;
+      const sdk = share(b.sdk_credit_used_usd, cap);
+      el('monthLabel').textContent = 'Budget ' + (day.slice(0, 7) === dayStr(Date.now()).slice(0, 7) ? 'this month' : 'in ' + day.slice(0, 7));
+      el('monthText').textContent = usd(b.month_spent_usd) + (cap == null ? ' (no cap given)' : ' / ' + usd(cap));
+      el('monthSdk').style.width = sdk + '%';
+      el('monthApi').style.width = Math.min(share(b.api_used_usd, cap), 100 - sdk) + '%';
+      el('monthBar').setAttribute('aria-label', 'Spent ' + usd(b.month_spent_usd) + ' of ' + usd(cap) + ' in the month.');
+    }
+    budgetSdkVal.textContent = usd(b.sdk_credit_used_usd) + (real && b.month_sdk_credit_usd != null ? ' of ' + usd(b.month_sdk_credit_usd) : '');
+    budgetApiVal.textContent = usd(b.api_used_usd);
+    renderCountdown();
+  }
+  function renderCountdown() {
+    if (!state) return;
+    const t = new Date(state.loop.next_run_at).getTime();
+    if (!Number.isFinite(t)) { countdownVal.textContent = '–'; return; }
+    if (mode === 'real' && t <= Date.now()) { countdownVal.textContent = 'due'; return; }
+    const sec = Math.max(0, Math.round((t - Date.now()) / 1000));
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), ss = sec % 60;
+    countdownVal.textContent = (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(ss).padStart(2, '0');
+  }
+
+  // ---------- swarm graph ----------
+  let graphKey = '';
+  let nodePos = Object.create(null);
+  let edgeList = [];
+
+  function agentList() {
+    const list = state.agents.slice();
+    if (mode === 'real') {
+      // A placeholder for the center of the graph. It reports no work, because none was reported.
+      if (!list.some(a => a.role === 'director')) list.unshift({ id: 'director', role: 'director', status: 'idle', task: list.length ? 'Not in this report' : 'No agents in this report. The loop is ' + state.loop.state + '.', project_id: null, started_at: state.loop.started_at, tokens: null, cost_usd: null });
+      return list;
+    }
+    if (!list.some(a => a.role === 'director')) list.unshift({ id: 'director', role: 'director', status: state.loop.state === 'running' ? 'working' : 'idle', task: 'Coordinating cycle ' + state.loop.cycle_id, project_id: null, started_at: state.loop.started_at, tokens: 0, cost_usd: 0 });
+    return list;
+  }
+  function nodeLabel(a) {
+    const same = state.agents.filter(x => x.role === a.role);
+    if (same.length > 1) {
+      const m = a.id.match(/(\d{1,3})$/);
+      return ROLE_LABEL[a.role] + ' ' + (m ? m[1] : same.indexOf(a) + 1);
+    }
+    return ROLE_LABEL[a.role] || a.role;
+  }
+  function nodeGlyph(a) {
+    if (a.role === 'builder') { const m = a.id.match(/(\d{1,3})$/); return 'B' + (m ? m[1] : ''); }
+    return ROLE_GLYPH[a.role] || '?';
+  }
+
+  function buildGraph() {
+    const agents = agentList();
+    const w = Math.max(280, Math.round(svg.clientWidth || svg.parentNode.clientWidth || 600));
+    const h = Math.round(clamp(Math.min(w * 0.8, window.innerHeight * 0.52), 300, 540));
+    svg.style.height = h + 'px';
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    const small = w < 560;
+    const R = small ? 15 : 20;
+    const cx = w / 2, cy = h / 2;
+    const director = agents.find(a => a.role === 'director');
+    const ring = agents.filter(a => a !== director).sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role) || a.id.localeCompare(b.id));
+    const rad = Math.max(80, Math.min(w / 2 - (small ? 44 : 70), h / 2 - (small ? 44 : 52)));
+    nodePos = Object.create(null);
+    nodePos[director.id] = { x: cx, y: cy, r: R * 1.6 };
+    ring.forEach((a, i) => {
+      const ang = -Math.PI / 2 + i * 2 * Math.PI / Math.max(1, ring.length);
+      nodePos[a.id] = { x: cx + Math.cos(ang) * rad, y: cy + Math.sin(ang) * rad * (h < w ? 0.92 : 1), r: R };
+    });
+
+    // edges: spokes + handoffs
+    edgeList = [];
+    ring.forEach(a => edgeList.push({ from: director.id, to: a.id, kind: 'spoke' }));
+    const firstOf = role => ring.filter(a => a.role === role);
+    const chain = [['persona', 'interviewer'], ['interviewer', 'builder'], ['builder', 'grader'], ['grader', 'analyst'], ['analyst', 'proposer'], ['proposer', 'verifier']];
+    chain.forEach(([ra, rb]) => {
+      firstOf(ra).forEach(a => firstOf(rb).forEach(b => edgeList.push({ from: a.id, to: b.id, kind: 'handoff' })));
+    });
+
+    const grid = [];
+    for (let gx = 0; gx < w; gx += 32) grid.push('<line x1="' + gx + '" y1="0" x2="' + gx + '" y2="' + h + '" />');
+    for (let gy = 0; gy < h; gy += 32) grid.push('<line x1="0" y1="' + gy + '" x2="' + w + '" y2="' + gy + '" />');
+
+    const edgesSvg = edgeList.map((e, i) => {
+      const a = nodePos[e.from], b = nodePos[e.to];
+      if (e.kind === 'spoke') return '<line class="edge spoke" id="edge-' + i + '" x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1) + '" x2="' + b.x.toFixed(1) + '" y2="' + b.y.toFixed(1) + '" />';
+      // curve slightly toward the center
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const qx = mx + (cx - mx) * 0.25, qy = my + (cy - my) * 0.25;
+      return '<path class="edge handoff" id="edge-' + i + '" d="M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ' Q' + qx.toFixed(1) + ' ' + qy.toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + '" />';
+    }).join('');
+
+    const nodesSvg = agents.map(a => {
+      const p = nodePos[a.id];
+      const below = a.role === 'director' ? p.r + 16 : (p.y < cy - 5 ? -(p.r + 18) : p.r + 15);
+      const subOff = below < 0 ? below - 12 : below + 12;
+      const glyphSize = a.role === 'director' ? (small ? 13 : 15) : (small ? 10 : 12);
+      return '<g class="node" data-id="' + esc(a.id) + '" tabindex="0" role="button" transform="translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')">' +
+        '<title></title>' +
+        '<circle class="hit" r="' + Math.max(22, p.r + 8) + '" />' +
+        '<circle class="halo" r="' + (p.r + 4) + '" />' +
+        '<circle class="core" r="' + p.r + '" />' +
+        '<text class="glyph" style="font-size:' + glyphSize + 'px">' + esc(nodeGlyph(a)) + '</text>' +
+        '<text class="lbl" y="' + (below < 0 ? below - 10 : below) + '"' + (small && a.role !== 'director' ? ' style="font-size:10px"' : '') + '>' + esc(nodeLabel(a)) + '</text>' +
+        (small ? '' : '<text class="sub" y="' + (below < 0 ? below + 2 : subOff) + '"></text>') +
+        '</g>';
+    }).join('');
+
+    svg.innerHTML = '<g stroke="rgba(255,255,255,0.025)" stroke-width="1">' + grid.join('') + '</g>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + rad.toFixed(1) + '" fill="none" stroke="rgba(61,224,255,0.08)" stroke-dasharray="2 6" />' +
+      '<g>' + edgesSvg + '</g><g>' + nodesSvg + '</g>';
+    graphKey = agents.map(a => a.role + ':' + a.id).join('|') + '@' + w;
+  }
+
+  function updateGraph() {
+    const agents = agentList();
+    const w = Math.max(280, Math.round(svg.clientWidth || svg.parentNode.clientWidth || 600));
+    const key = agents.map(a => a.role + ':' + a.id).join('|') + '@' + w;
+    if (key !== graphKey) {
+      const focused = document.activeElement && svg.contains(document.activeElement) ? document.activeElement.getAttribute('data-id') : null;
+      buildGraph();
+      if (focused !== null) { const again = [...svg.querySelectorAll('.node')].find(g => g.getAttribute('data-id') === focused); if (again) again.focus({ preventScroll: true }); }
+    }
+    const now = Date.now();
+    const byId = Object.create(null);
+    agents.forEach(a => { byId[a.id] = a; });
+    const flashed = id => {
+      if (mode !== 'demo' || !sim) return false;
+      const a = byId[id];
+      const t = Math.max(sim.flash[id] || 0, a ? (sim.flash[a.role] || 0) : 0);
+      return now - t < 3000;
+    };
+    svg.querySelectorAll('.node').forEach(g => {
+      const a = byId[g.getAttribute('data-id')];
+      if (!a) return;
+      g.setAttribute('class', 'node s-' + a.status + (a.id === selectedId ? ' sel' : ''));
+      const label = nodeLabel(a) + ', ' + a.status + (a.task ? ': ' + a.task : '');
+      g.setAttribute('aria-label', label);
+      const t = g.querySelector('title');
+      if (t) t.textContent = label;
+      const sub = g.querySelector('.sub');
+      if (sub) sub.textContent = a.status === 'working' && a.project_id ? a.project_id : a.status;
+    });
+    edgeList.forEach((e, i) => {
+      const node = svg.querySelector('#edge-' + i);
+      if (!node) return;
+      const a = byId[e.from], b = byId[e.to];
+      let on;
+      if (e.kind === 'spoke') on = (b && (b.status === 'working' || b.status === 'error')) || flashed(e.to);
+      else on = (a && b && a.status === 'working' && b.status === 'working') || (flashed(e.from) && flashed(e.to));
+      node.setAttribute('class', 'edge ' + e.kind + (on ? ' on' : ''));
+    });
+  }
+
+  function renderDetail() {
+    const agents = agentList();
+    const a = agents.find(x => x.id === selectedId) || agents[0];
+    const proj = a.project_id ? state.projects.find(p => p.id === a.project_id) : null;
+    setHTML(detail,
+      '<div><div class="muted" style="font-size:12px">Selected agent</div><h3>' + esc(nodeLabel(a)) + '</h3><div class="mono muted" style="font-size:12px">' + esc(a.id) + '</div></div>' +
+      '<div><span class="status-tag st-' + esc(a.status) + '">' + esc(a.status) + '</span></div>' +
+      '<dl>' +
+      '<dt>Task</dt><dd>' + esc(a.task || '–') + '</dd>' +
+      '<dt>Project</dt><dd>' + (a.project_id ? '<span class="mono">' + esc(a.project_id) + '</span>' + (proj ? ' · ' + esc(proj.brief_title) : '') : '–') + '</dd>' +
+      '<dt>Since</dt><dd class="num">' + esc(mode === 'demo' ? fmtAgo(a.started_at) : fmtStamp(a.started_at)) + '</dd>' +
+      '<dt>Tokens</dt><dd class="num">' + esc(fmtTokens(a.tokens)) + '</dd>' +
+      '<dt>Cost</dt><dd class="num">' + esc(usd(a.cost_usd)) + '</dd>' +
+      '</dl>' +
+      '<p class="muted" style="font-size:12px;margin:0">Select any node to inspect it.</p>');
+  }
+
+  function onNodeActivate(ev) {
+    const g = ev.target.closest && ev.target.closest('.node');
+    if (!g) return;
+    if (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ') return;
+    if (ev.type === 'keydown') ev.preventDefault();
+    selectedId = g.getAttribute('data-id');
+    updateGraph();
+    renderDetail();
+  }
+
+  // ---------- feed ----------
+  function renderFeed() {
+    const evs = state.events.slice(0, 60);
+    const topKey = evs.length ? evs[0].t + evs[0].msg : '';
+    let freshCount = 0;
+    if (lastTopEvent && topKey !== lastTopEvent) {
+      freshCount = evs.findIndex(e => e.t + e.msg === lastTopEvent);
+      if (freshCount < 0) freshCount = mode === 'demo' ? Math.min(3, evs.length) : 0;
+    }
+    lastTopEvent = topKey;
+    setHTML(feed, evs.length ? evs.map((e, i) =>
+      '<li class="lv-' + esc(e.level) + (i < freshCount ? ' fresh' : '') + '"><span class="t">' + esc(fmtEvent(e.t)) + '</span><span class="a">' + esc(e.agent) + '</span><span class="m">' + esc(e.msg) + '</span></li>'
+    ).join('') : '<li><span class="m muted">No events yet.</span></li>');
+    renderFeedState();
+  }
+
+  // ---------- KPIs ----------
+  // Projects of one UTC day. Null when the report does not say.
+  function projectsOn(day) {
+    const rows = state.metrics_history.filter(m => m.date === day);
+    if (rows.length && rows.every(m => m.loops != null)) return rows.reduce((a, m) => a + m.loops, 0);
+    if (state.projects.some(p => p.date)) return state.projects.filter(p => p.date === day).length;
+    if (rows.length) return rows.every(m => m.n != null) ? rows.reduce((a, m) => a + m.n, 0) : null;
+    return state.projects.length && !state.metrics_history.length ? null : 0;
+  }
+  // An unfinished project is only in progress while the loop runs. Otherwise it stopped at its stage.
+  function isOpen(p) { return p.stage !== 'done' && (mode === 'demo' || (state.loop.state === 'running' && (!p.date || p.date === reportDay()))); }
+  function openText() {
+    const open = state.projects.filter(isOpen).length;
+    const stopped = state.projects.filter(p => p.stage !== 'done').length - open;
+    return open + ' in flight' + (stopped ? ', ' + stopped + ' stopped early recently' : '');
+  }
+  function renderKpis() {
+    const s = state;
+    const c = s.champion;
+    const day = reportDay();
+    renderedDay = dayStr(Date.now());
+    const done = s.projects.filter(p => p.stage === 'done');
+    const costs = done.map(p => p.cost_usd).filter(v => v != null);
+    const avgCost = costs.length ? costs.reduce((a, v) => a + v, 0) / costs.length : null;
+    const testing = s.challengers.filter(x => x.status === 'testing').length;
+    const awaiting = s.challengers.filter(x => x.status === 'awaiting_approval').length;
+    const ciText = c.ci_low == null || c.ci_high == null ? '' : ' <small>(' + esc(Math.round(c.ci_low * 100)) + '–' + esc(pctText(c.ci_high)) + ')</small>';
+    const items = [
+      { k: 'Champion template', v: esc(c.template_version), s: 'live prompt template', cls: 'accent' },
+      { k: 'V1CS rate', v: c.v1cs_rate == null ? '<small>No scores yet</small>' : esc(pctText(c.v1cs_rate)) + ciText, s: 'n = ' + esc(show(c.n)) + ' · first build passes, no blocker or major issue, no prompt revision' },
+      { k: 'Synthetic projects ' + (reportIsToday() ? 'today' : 'on ' + esc(fmtDay(day))), v: esc(show(projectsOn(day))), s: 'UTC day · ' + esc(openText()) },
+      { k: 'Cost per loop', v: esc(usd(avgCost)), s: costs.length ? 'average of ' + esc(costs.length) + ' recent finished project' + (costs.length === 1 ? '' : 's') : 'no finished projects yet' },
+      { k: 'Challengers in test', v: esc(testing), s: esc(awaiting) + ' awaiting founder approval' }
+    ];
+    setHTML(kpis, items.map(i => '<div class="panel kpi ' + (i.cls || '') + '"><div class="kpi-k">' + i.k + '</div><div class="kpi-v num">' + i.v + '</div><div class="kpi-s">' + i.s + '</div></div>').join(''));
+  }
+
+  // ---------- pipeline ----------
+  function renderBoard() {
+    const s = state;
+    const moved = Object.create(null);
+    s.projects.forEach(p => { if (prevStages[p.id] && prevStages[p.id] !== p.stage) moved[p.id] = true; });
+    prevStages = Object.create(null);
+    s.projects.forEach(p => { prevStages[p.id] = p.stage; });
+    setHTML(board, STAGES.map(st => {
+      const list = s.projects.filter(p => p.stage === st);
+      const cards = list.map(p => {
+        let res;
+        if (p.stage === 'done') res = p.v1cs === true ? '<span class="res pass">pass</span>' : (p.v1cs === false ? '<span class="res fail">fail</span>' : '<span class="res none">not graded</span>');
+        else res = isOpen(p) ? '<span class="res run">in progress</span>' : '<span class="res stop">stopped here</span>';
+        const fails = p.failures && p.failures.length && p.v1cs !== true ? '<div class="fails">' + esc(p.failures.map(humanFail).join(', ')) + '</div>' : '';
+        return '<article class="card' + (moved[p.id] && !reduceMotion.matches ? ' moved' : '') + '">' +
+          '<div class="card-top"><span class="card-id">' + esc(p.id) + '</span>' + res + '</div>' +
+          '<div class="card-title">' + esc(p.brief_title || 'Untitled brief') + '</div>' +
+          '<div class="muted">' + esc(p.persona) + '</div>' +
+          '<div class="tags"><span class="tag">' + esc(label(DOMAIN_LABEL, p.domain) || '–') + '</span><span class="tag v">' + esc(p.template_version) + '</span><span class="tag num">' + esc(usd(p.cost_usd)) + '</span></div>' +
+          fails + '</article>';
+      }).join('');
+      return '<div class="col"><div class="col-h">' + esc(STAGE_LABEL[st]) + ' <span class="num">' + list.length + '</span></div>' + (cards || '<div class="empty">Nothing here</div>') + '</div>';
+    }).join(''));
+    const done = s.projects.filter(p => p.stage === 'done');
+    const graded = done.filter(p => p.v1cs !== null);
+    pipeSummary.textContent = openText() + ' · ' + (graded.length ? graded.filter(p => p.v1cs).length + ' of ' + graded.length + ' recent passed' : done.length + ' finished, none graded yet');
+  }
+
+  // ---------- challengers ----------
+  function renderChallengers() {
+    const s = state;
+    const champ = s.champion.v1cs_rate;
+    const bar = (cls, v) => '<div class="bar">' + (v == null ? '' : '<span class="' + cls + '" style="width:' + clamp(v * 100, 0, 100).toFixed(1) + '%"></span>') + '</div>';
+    setHTML(chBody, s.challengers.length ? s.challengers.map(c => {
+      const g = c.guardrails || {};
+      const plc = g.prompt_length_change_pct;
+      const iq = g.interview_questions_delta;
+      const plOk = Math.abs(plc) <= 25;
+      const iqOk = Math.abs(iq) <= 2;
+      return '<tr>' +
+        '<td class="mono">' + esc(c.id) + '</td>' +
+        '<td class="mono">' + esc(c.template_version) + '</td>' +
+        '<td class="' + (c.kind === 'big' ? 'kind-big' : '') + '">' + esc(c.kind) + '</td>' +
+        '<td><span class="chs chs-' + esc(c.status) + '">' + esc(CH_STATUS_LABEL[c.status] || c.status) + '</span></td>' +
+        '<td><div class="cmp">' +
+          '<span>' + esc(c.id) + '</span>' + bar('bar-ch', c.v1cs_rate) + '<span class="num">' + esc(pctText(c.v1cs_rate)) + '</span>' +
+          '<span class="muted">champ</span>' + bar('bar-champ', champ) + '<span class="num muted">' + esc(pctText(champ)) + '</span>' +
+          '<span></span><span class="muted" style="font-size:11px">n = ' + esc(show(c.n)) + '</span><span></span>' +
+        '</div></td>' +
+        '<td><div class="guard">' +
+          '<span class="' + (g.scope_ok == null ? 'muted' : (g.scope_ok ? 'g-ok' : 'g-bad')) + '">' + (g.scope_ok == null ? 'scope not checked' : (g.scope_ok ? 'scope ok' : 'scope drift')) + '</span>' +
+          '<span class="' + (plOk ? '' : 'g-bad') + '">prompt ' + (plc > 0 ? '+' : '') + esc(show(plc)) + (plc == null ? '' : '%') + '</span>' +
+          '<span class="' + (iqOk ? '' : 'g-bad') + '">interview ' + (iq > 0 ? '+' : '') + esc(show(iq)) + ' question' + (Math.abs(iq) === 1 ? '' : 's') + '</span>' +
+        '</div></td>' +
+        '<td style="min-width:220px">' + esc(c.diff_summary) + '</td>' +
+        '</tr>';
+    }).join('') : '<tr><td colspan="7" class="muted">No challengers yet.</td></tr>');
+    const testing = s.challengers.filter(c => c.status === 'testing').length;
+    chSummary.textContent = s.challengers.length + ' tracked · ' + testing + ' testing · champion ' + s.champion.template_version + (champ == null ? ', no scores yet' : ' at ' + pctText(champ));
+  }
+
+  // ---------- clusters ----------
+  function renderClusters() {
+    const list = state.failure_clusters.slice().sort((a, b) => b.count - a.count);
+    const maxShare = Math.max(0.0001, ...list.map(c => num(c.share)));
+    const arrow = { up: '↑ rising', down: '↓ falling', flat: '→ flat' };
+    setHTML(clustersEl, list.length ? list.map(c =>
+      '<div class="cl-row"><span>' + esc(c.category) + '</span>' +
+      '<span class="cl-meta num">' + esc(c.count) + ' · ' + esc(pctText(c.share)) + ' · <span class="tr-' + esc(c.trend) + '">' + esc(arrow[c.trend] || c.trend) + '</span></span>' +
+      '<div class="cl-bar"><span style="width:' + clamp(num(c.share) / maxShare * 100, 0, 100).toFixed(1) + '%"></span></div></div>'
+    ).join('') : '<p class="muted">No failure clusters yet.</p>');
+    clSummary.textContent = list.reduce((a, c) => a + num(c.count), 0) + ' failures';
+  }
+
+  // ---------- trend chart ----------
+  function renderTrend() {
+    const data = state.metrics_history;
+    const w = Math.max(260, Math.round(trendSvg.clientWidth || trendSvg.parentNode.clientWidth || 500));
+    const h = 240;
+    trendSvg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    if (!data.length) { setHTML(trendSvg, '<text class="tr-axis" x="' + (w / 2) + '" y="' + (h / 2) + '" text-anchor="middle">No history yet</text>'); trendSvg.setAttribute('aria-label', 'V1CS rate by day: no history yet'); return; }
+    const padL = 38, padR = 14, padT = 22, padB = 28;
+    const iw = w - padL - padR, ih = h - padT - padB;
+    const x = i => padL + (data.length === 1 ? iw / 2 : i * iw / (data.length - 1));
+    const y = v => padT + ih - clamp(num(v), 0, 1) * ih;
+    let out = '';
+    [0, 0.25, 0.5, 0.75, 1].forEach(v => {
+      out += '<line class="tr-grid" x1="' + padL + '" x2="' + (w - padR) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" />';
+      out += '<text class="tr-axis" x="' + (padL - 6) + '" y="' + (y(v) + 4).toFixed(1) + '" text-anchor="end">' + (v * 100) + '%</text>';
+    });
+    data.forEach((d, i) => {
+      if (i === 0 || d.template_version !== data[i - 1].template_version) {
+        const mx = i === 0 ? x(0) : (x(i) + x(i - 1)) / 2;
+        out += '<line class="tr-mark" x1="' + mx.toFixed(1) + '" x2="' + mx.toFixed(1) + '" y1="' + (padT - 6) + '" y2="' + (padT + ih) + '" />';
+        out += '<text class="tr-mark-l" x="' + (mx + 4).toFixed(1) + '" y="' + (padT - 8) + '">' + esc(d.template_version) + '</text>';
+      }
+    });
+    // Days without a score are gaps: the line breaks there.
+    const runs = [];
+    data.forEach((d, i) => {
+      if (d.v1cs_rate == null) return;
+      if (i === 0 || data[i - 1].v1cs_rate == null) runs.push([]);
+      runs[runs.length - 1].push(i);
+    });
+    runs.filter(r => r.length > 1).forEach(r => {
+      const pts = r.map(i => x(i).toFixed(1) + ',' + y(data[i].v1cs_rate).toFixed(1)).join(' ');
+      out += '<polygon class="tr-area" points="' + x(r[0]).toFixed(1) + ',' + (padT + ih) + ' ' + pts + ' ' + x(r[r.length - 1]).toFixed(1) + ',' + (padT + ih) + '" />';
+      out += '<polyline class="tr-line" points="' + pts + '" />';
+    });
+    if (!runs.length) out += '<text class="tr-axis" x="' + (padL + iw / 2) + '" y="' + (padT + ih * 0.375 + 4) + '" text-anchor="middle">No scores yet</text>';
+    const step = Math.max(1, Math.ceil(data.length / Math.max(2, Math.floor(iw / 56))));
+    data.forEach((d, i) => {
+      if (d.v1cs_rate != null) out += '<circle class="tr-pt" cx="' + x(i).toFixed(1) + '" cy="' + y(d.v1cs_rate).toFixed(1) + '" r="4"><title>' + esc(d.date + ' · ' + d.template_version + ' · ' + pctText(d.v1cs_rate) + ' V1CS · n=' + show(d.n) + ' · ' + usd(d.cost_usd)) + '</title></circle>';
+      if (i % step === 0 || i === data.length - 1) out += '<text class="tr-axis" x="' + x(i).toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle">' + esc(shortDate(d.date)) + '</text>';
+    });
+    setHTML(trendSvg, out);
+    trendSvg.setAttribute('aria-label', 'V1CS rate by day: ' + data.map(d => d.date + ' ' + (d.v1cs_rate == null ? 'no score' : pctText(d.v1cs_rate)) + ' (' + d.template_version + ')').join(', '));
+  }
+
+  // ---------- alerts ----------
+  function renderAlerts() {
+    const list = state.alerts;
+    setHTML(alertsEl, list.length ? list.map(a => {
+      const href = safeHref(a.link);
+      return '<li><span class="ak ak-' + esc(a.kind) + '">' + esc(ALERT_LABEL[a.kind] || a.kind) + '</span>' +
+        '<span class="am">' + esc(a.msg) + '</span>' +
+        '<span class="at">' + esc(fmtWhen(a.t)) + (href ? ' · <a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">Open on GitHub</a>' : (a.link ? ' · ' + esc(a.link) : '')) + '</span></li>';
+    }).join('') : '<li><span></span><span class="muted">No alerts.</span></li>');
+    alertSummary.textContent = list.filter(a => a.kind === 'big_change').length + ' need approval';
+  }
+
+  // ---------- render all ----------
+  function renderAll() {
+    if (!state) return;
+    const agents = agentList();
+    if (!agents.some(a => a.id === selectedId)) selectedId = (agents.find(a => a.role === 'director') || agents[0]).id;
+    renderTopbar();
+    updateGraph();
+    renderDetail();
+    renderFeed();
+    renderKpis();
+    renderBoard();
+    renderChallengers();
+    renderClusters();
+    renderTrend();
+    renderAlerts();
+  }
+
+  // ---------- demo loop ----------
+  function scheduleDemo() {
+    clearTimeout(demoTimer);
+    if (mode !== 'demo') return;
+    demoTimer = setTimeout(() => {
+      if (mode !== 'demo') return;
+      demoTick();
+      renderAll();
+      scheduleDemo();
+    }, randInt(1500, 2500));
+  }
+
+  function startDemo() {
+    mode = 'demo';
+    makeDemo();
+    prevStages = Object.create(null);
+    lastTopEvent = '';
+    selectedId = 'director-1';
+    graphKey = '';
+    renderAll();
+    scheduleDemo();
+  }
+
+  function parseStatus(text) {
+    let data;
+    try { data = JSON.parse(text); } catch (e) { throw new Error('Could not parse JSON: ' + e.message); }
+    try { return normalize(data); } catch (e) { throw new Error('Not a valid status.json: ' + e.message); }
+  }
+  function applyReal(norm, from) {
+    const refresh = mode === 'real' && origin === from && from === 'live';
+    clearTimeout(demoTimer);
+    mode = 'real';
+    origin = from;
+    stale = false;
+    state = norm;
+    if (!refresh) {
+      prevStages = Object.create(null);
+      lastTopEvent = '';
+      graphKey = '';
+    }
+    renderAll();
+  }
+  // A file or pasted text the user chose. It ends live updates for this page view.
+  function loadReal(text, source) {
+    let norm;
+    try { norm = parseStatus(text); } catch (e) { setMsg(e.message, true); return; }
+    stopLive();
+    applyReal(norm, 'file');
+    setMsg('Loaded ' + source + '. Live updates are off until you reload the page.', false);
+  }
+
+  // ---------- live status.json ----------
+  function stopLive() {
+    live = false;
+    stale = false;
+    clearTimeout(pollTimer);
+  }
+  async function poll() {
+    let norm = null, key = '', problem = '';
+    const abort = new AbortController();
+    const timeout = setTimeout(() => abort.abort(), FETCH_TIMEOUT_MS);
+    try {
+      const res = await fetch(STATUS_URL, { cache: 'no-store', signal: abort.signal });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const text = await res.text();
+      norm = parseStatus(text);
+      key = norm.updated_at || text;
+    } catch (e) {
+      problem = abort.signal.aborted ? 'it took too long' : e.message;
+    }
+    clearTimeout(timeout);
+    if (!live) return;
+    if (norm) {
+      if (mode !== 'real' || key !== liveKey) {
+        if (stale || mode === 'demo') setMsg('', false);
+        liveKey = key;
+        applyReal(norm, 'live');
+      } else if (stale) {
+        stale = false;
+        renderMode();
+        renderFeedState();
+        setMsg('', false);
+      }
+    } else if (mode === 'real') {
+      if (!stale) {
+        stale = true;
+        renderMode();
+        renderFeedState();
+        setMsg('Could not refresh status.json (' + problem + '). Still showing the last real data.', true);
+      }
+    } else if (mode === 'loading') {
+      startDemo();
+      setMsg('No live status.json (' + problem + '). Showing simulated demo data.', true);
+    }
+    pollTimer = setTimeout(poll, POLL_MS);
+  }
+
+  function setMsg(text, bad) {
+    connectMsg.textContent = text;
+    connectMsg.className = bad ? 'bad' : 'ok';
+  }
+
+  function sampleJson() {
+    const s = mode === 'demo' ? state : (makeSampleFromDemo());
+    const out = JSON.parse(JSON.stringify(s));
+    out.events = out.events.slice(0, 5);
+    out.projects = out.projects.slice(0, 4);
+    out.agents = out.agents.slice(0, 6);
+    out.alerts = out.alerts.slice(0, 2);
+    ['ci_low', 'ci_high', 'v1cs_rate'].forEach(k => { out.champion[k] = Math.round(out.champion[k] * 100) / 100; });
+    Object.keys(out.budget).forEach(k => { out.budget[k] = Math.round(out.budget[k] * 100) / 100; });
+    out.challengers.forEach(c => { c.v1cs_rate = Math.round(c.v1cs_rate * 100) / 100; });
+    out.projects.forEach(p => { p.cost_usd = Math.round(p.cost_usd * 100) / 100; });
+    out.agents.forEach(a => { a.cost_usd = Math.round(a.cost_usd * 100) / 100; });
+    out.failure_clusters.forEach(c => { c.share = Math.round(c.share * 100) / 100; });
+    out.metrics_history.forEach(m => { m.v1cs_rate = Math.round(m.v1cs_rate * 100) / 100; m.cost_usd = Math.round(m.cost_usd * 100) / 100; });
+    return JSON.stringify(out, null, 2);
+  }
+  function makeSampleFromDemo() {
+    const keepState = state, keepSim = sim;
+    makeDemo();
+    const sample = state;
+    state = keepState;
+    sim = keepSim;
+    return sample;
+  }
+
+  // ---------- resize observers ----------
+  const graphResizeObserver = new ResizeObserver(() => { if (state) { graphKey = ''; updateGraph(); } });
+  const trendResizeObserver = new ResizeObserver(() => { if (state) renderTrend(); });
+
+  // ---------- events ----------
+  svg.addEventListener('click', onNodeActivate);
+  svg.addEventListener('keydown', onNodeActivate);
+
+  fileIn.addEventListener('change', () => {
+    const f = fileIn.files && fileIn.files[0];
+    if (!f) return;
+    f.text().then(t => loadReal(t, f.name)).catch(() => setMsg('Could not read that file.', true));
+    fileIn.value = '';
+  });
+  ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => {
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!f) { setMsg('Drop a .json file.', true); return; }
+    f.text().then(t => loadReal(t, f.name)).catch(() => setMsg('Could not read that file.', true));
+  });
+  el('loadPaste').addEventListener('click', () => {
+    const t = paste.value.trim();
+    if (!t) { setMsg('Paste a status.json first.', true); return; }
+    loadReal(t, 'pasted JSON');
+  });
+  el('useDemo').addEventListener('click', () => {
+    stopLive();
+    startDemo();
+    setMsg('Showing simulated demo data. Live updates are off until you reload the page.', false);
+  });
+  el('copySample').addEventListener('click', async () => {
+    const text = sampleJson();
+    try {
+      await navigator.clipboard.writeText(text);
+      setMsg('Sample status.json copied to clipboard.', false);
+    } catch (e) {
+      paste.value = text;
+      setMsg('Clipboard blocked here, so the sample was placed in the paste box instead.', true);
+    }
+  });
+
+  // ---------- boot ----------
+  poll();
+  graphResizeObserver.observe(svg);
+  trendResizeObserver.observe(trendSvg);
+  setInterval(() => {
+    renderCountdown();
+    if (mode !== 'real') return;
+    renderMode();
+    if (renderedDay !== dayStr(Date.now())) { renderTopbar(); renderKpis(); }
+  }, 1000);
+}
+</script>
+</body>
+</html>

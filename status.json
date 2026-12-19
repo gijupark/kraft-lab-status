@@ -1,0 +1,214 @@
+{
+  "updated_at": "2026-12-19T02:05:23.134Z",
+  "loop": {
+    "state": "idle",
+    "cycle_id": "2026-12-19",
+    "phase": "analyze",
+    "started_at": null,
+    "next_run_at": "2026-12-19T10:37:00.000Z"
+  },
+  "budget": {
+    "day_cap_usd": 13,
+    "spent_today_usd": 5.3628,
+    "sdk_credit_used_usd": 6.5388,
+    "api_used_usd": 0,
+    "month_spent_usd": 6.5388,
+    "month_cap_usd": 250,
+    "month_sdk_credit_usd": 100
+  },
+  "champion": {
+    "template_version": "v1",
+    "v1cs_rate": null,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 0
+  },
+  "challengers": [],
+  "agents": [],
+  "projects": [
+    {
+      "id": "p-20261219-web_game-1-ronf",
+      "persona": "Tobin, builder",
+      "domain": "web_game",
+      "brief_title": "Rooftop Courier Dash",
+      "stage": "done",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 1.7086,
+      "template_version": "v1",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "p-20261219-priya-invoices-zzql",
+      "persona": "Priya, developer",
+      "domain": "saas",
+      "brief_title": "Freelancer invoice tracker",
+      "stage": "done",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 1.5916,
+      "template_version": "v1",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "p-20261219-priya-invoices-qive",
+      "persona": "Priya, developer",
+      "domain": "saas",
+      "brief_title": "Freelancer invoice tracker",
+      "stage": "interview",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0.4532,
+      "template_version": "v1",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "p-20261219-maya-habits-nv5e",
+      "persona": "Maya, beginner",
+      "domain": "web_app",
+      "brief_title": "Habit tracker",
+      "stage": "done",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0.8552,
+      "template_version": "v1",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "p-20261219-dev-snake-50kz",
+      "persona": "Devon, builder",
+      "domain": "web_game",
+      "brief_title": "Snake with power-ups",
+      "stage": "done",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0.7542,
+      "template_version": "v1",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "p-20261218-maya-habits-xqlq",
+      "persona": "Maya, beginner",
+      "domain": "web_app",
+      "brief_title": "Habit tracker",
+      "stage": "interview",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0.3799,
+      "template_version": "v1",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "p-20261218-maya-habits-w4ce",
+      "persona": "Maya, beginner",
+      "domain": "web_app",
+      "brief_title": "Habit tracker",
+      "stage": "interview",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0.4292,
+      "template_version": "v1",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "p-20261218-maya-habits-izxm",
+      "persona": "Maya, beginner",
+      "domain": "web_app",
+      "brief_title": "Habit tracker",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "p-20261218-dev-snake-vt32",
+      "persona": "Devon, builder",
+      "domain": "web_game",
+      "brief_title": "Snake with power-ups",
+      "stage": "interview",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0.3669,
+      "template_version": "v1",
+      "date": "2026-12-18"
+    }
+  ],
+  "failure_clusters": [],
+  "metrics_history": [
+    {
+      "date": "2026-12-18",
+      "template_version": "v1",
+      "v1cs_rate": null,
+      "n": 0,
+      "loops": 4,
+      "cost_usd": 1.176
+    },
+    {
+      "date": "2026-12-19",
+      "template_version": "v1",
+      "v1cs_rate": null,
+      "n": 0,
+      "loops": 5,
+      "cost_usd": 5.3628
+    }
+  ],
+  "events": [
+    {
+      "t": "2026-12-19T00:00:00Z",
+      "agent": "grader",
+      "level": "info",
+      "msg": "Rooftop Courier Dash: not scored, runs clean"
+    },
+    {
+      "t": "2026-12-19T00:00:00Z",
+      "agent": "grader",
+      "level": "info",
+      "msg": "Freelancer invoice tracker: not scored, runs clean"
+    },
+    {
+      "t": "2026-12-19T00:00:00Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261219-priya-invoices-qive stopped early"
+    },
+    {
+      "t": "2026-12-19T00:00:00Z",
+      "agent": "grader",
+      "level": "info",
+      "msg": "Habit tracker: not scored, runs clean"
+    },
+    {
+      "t": "2026-12-19T00:00:00Z",
+      "agent": "grader",
+      "level": "info",
+      "msg": "Snake with power-ups: not scored, runs clean"
+    },
+    {
+      "t": "2026-12-18T00:00:00Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261218-maya-habits-xqlq stopped early"
+    },
+    {
+      "t": "2026-12-18T00:00:00Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261218-maya-habits-w4ce stopped early"
+    },
+    {
+      "t": "2026-12-18T00:00:00Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261218-maya-habits-izxm stopped early"
+    },
+    {
+      "t": "2026-12-18T00:00:00Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261218-dev-snake-vt32 stopped early"
+    }
+  ],
+  "alerts": []
+}
