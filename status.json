@@ -1,31 +1,45 @@
 {
-  "updated_at": "2026-12-19T02:08:36.865Z",
+  "updated_at": "2026-12-19T16:15:54.634Z",
   "loop": {
     "state": "idle",
     "cycle_id": "2026-12-19",
     "phase": "analyze",
     "started_at": null,
-    "next_run_at": "2026-12-19T10:37:00.000Z"
+    "next_run_at": "2026-12-20T10:37:00.000Z"
   },
   "budget": {
     "day_cap_usd": 13,
-    "spent_today_usd": 5.4652,
-    "sdk_credit_used_usd": 6.6412,
+    "spent_today_usd": 9.6734,
+    "sdk_credit_used_usd": 10.8498,
     "api_used_usd": 0,
-    "month_spent_usd": 6.6412,
+    "month_spent_usd": 10.8494,
     "month_cap_usd": 250,
     "month_sdk_credit_usd": 100
   },
   "champion": {
     "template_version": "v1",
-    "v1cs_rate": 1,
-    "ci_low": 1,
-    "ci_high": 1,
-    "n": 1
+    "v1cs_rate": 0.5,
+    "ci_low": 0.01,
+    "ci_high": 0.99,
+    "n": 4
   },
   "challengers": [],
   "agents": [],
   "projects": [
+    {
+      "id": "p-20261219-web_game-3-p6uv",
+      "persona": "Marisol, builder",
+      "domain": "web_game",
+      "brief_title": "Keystroke Sprint",
+      "stage": "done",
+      "v1cs": 0,
+      "failures": [
+        "missing_feature"
+      ],
+      "cost_usd": 0.7818,
+      "template_version": "v1",
+      "date": "2026-12-19"
+    },
     {
       "id": "p-20261219-web_game-1-ronf",
       "persona": "Tobin, builder",
@@ -35,6 +49,44 @@
       "v1cs": 1,
       "failures": [],
       "cost_usd": 1.811,
+      "template_version": "v1",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "p-20261219-web_app-2-ek5v",
+      "persona": "Tobias, beginner",
+      "domain": "web_app",
+      "brief_title": "Trip Packing Checklist",
+      "stage": "done",
+      "v1cs": 1,
+      "failures": [],
+      "cost_usd": 0.7037,
+      "template_version": "v1",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "p-20261219-saas-4-8i4u",
+      "persona": "Odile, developer",
+      "domain": "saas",
+      "brief_title": "Customer Feedback Inbox",
+      "stage": "done",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 1.7184,
+      "template_version": "v1",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "p-20261219-saas-1-avmt",
+      "persona": "Mara, builder",
+      "domain": "saas",
+      "brief_title": "Team Task Board",
+      "stage": "done",
+      "v1cs": 0,
+      "failures": [
+        "does_not_run"
+      ],
+      "cost_usd": 1.0043,
       "template_version": "v1",
       "date": "2026-12-19"
     },
@@ -135,7 +187,20 @@
       "date": "2026-12-18"
     }
   ],
-  "failure_clusters": [],
+  "failure_clusters": [
+    {
+      "category": "does_not_run",
+      "count": 1,
+      "share": 0.08,
+      "trend": "up"
+    },
+    {
+      "category": "missing_feature",
+      "count": 1,
+      "share": 0.08,
+      "trend": "up"
+    }
+  ],
   "metrics_history": [
     {
       "date": "2026-12-18",
@@ -148,18 +213,42 @@
     {
       "date": "2026-12-19",
       "template_version": "v1",
-      "v1cs_rate": 1,
-      "n": 1,
-      "loops": 5,
-      "cost_usd": 5.4652
+      "v1cs_rate": 0.5,
+      "n": 4,
+      "loops": 9,
+      "cost_usd": 9.6734
     }
   ],
   "events": [
+    {
+      "t": "2026-12-19T15:41:50.347Z",
+      "agent": "grader",
+      "level": "info",
+      "msg": "Keystroke Sprint: not clean, major"
+    },
     {
       "t": "2026-12-19T00:00:00Z",
       "agent": "grader",
       "level": "info",
       "msg": "Rooftop Courier Dash: clean first build"
+    },
+    {
+      "t": "2026-12-19T15:41:33.633Z",
+      "agent": "grader",
+      "level": "info",
+      "msg": "Trip Packing Checklist: clean first build"
+    },
+    {
+      "t": "2026-12-19T16:15:30.677Z",
+      "agent": "grader",
+      "level": "info",
+      "msg": "Customer Feedback Inbox: not scored, runs clean"
+    },
+    {
+      "t": "2026-12-19T15:45:15.670Z",
+      "agent": "grader",
+      "level": "info",
+      "msg": "Team Task Board: not clean, blocker"
     },
     {
       "t": "2026-12-19T00:00:00Z",
