@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-20T16:59:44.645Z",
+  "updated_at": "2026-12-20T17:19:09.885Z",
   "loop": {
-    "state": "idle",
+    "state": "running",
     "cycle_id": "2026-12-20",
-    "phase": "analyze",
-    "started_at": null,
+    "phase": "build",
+    "started_at": "2026-12-20T17:19:09.885Z",
     "next_run_at": "2026-12-21T10:37:00.000Z"
   },
   "budget": {
@@ -24,7 +24,28 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [],
+  "agents": [
+    {
+      "id": "builder-1",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: Choir sign-ups",
+      "project_id": "",
+      "started_at": "2026-12-20T17:19:09.885Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-2",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: tic-tac-toe against the computer",
+      "project_id": "",
+      "started_at": "2026-12-20T17:19:09.885Z",
+      "tokens": 0,
+      "cost_usd": 0
+    }
+  ],
   "projects": [
     {
       "id": "p-20261220-web_game-4-xxov",
