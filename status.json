@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-20T16:51:05.433Z",
+  "updated_at": "2026-12-20T16:52:30.830Z",
   "loop": {
-    "state": "running",
+    "state": "idle",
     "cycle_id": "2026-12-20",
-    "phase": "build",
-    "started_at": "2026-12-20T16:51:05.433Z",
+    "phase": "analyze",
+    "started_at": null,
     "next_run_at": "2026-12-21T10:37:00.000Z"
   },
   "budget": {
@@ -24,18 +24,7 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [
-    {
-      "id": "builder-1",
-      "role": "builder",
-      "status": "working",
-      "task": "saas: simple CRM for a solo consultant",
-      "project_id": "",
-      "started_at": "2026-12-20T16:51:05.433Z",
-      "tokens": 0,
-      "cost_usd": 0
-    }
-  ],
+  "agents": [],
   "projects": [
     {
       "id": "p-20261220-web_game-4-xxov",
@@ -87,6 +76,18 @@
     },
     {
       "id": "p-20261220-saas-2-0c0p",
+      "persona": "",
+      "domain": "saas",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "p-20261220-saas-1-go3d",
       "persona": "",
       "domain": "saas",
       "brief_title": "",
@@ -262,13 +263,13 @@
     {
       "category": "does_not_run",
       "count": 1,
-      "share": 0.06,
+      "share": 0.05,
       "trend": "up"
     },
     {
       "category": "missing_feature",
       "count": 1,
-      "share": 0.06,
+      "share": 0.05,
       "trend": "up"
     }
   ],
@@ -294,7 +295,7 @@
       "template_version": "v1",
       "v1cs_rate": null,
       "n": 0,
-      "loops": 5,
+      "loops": 6,
       "cost_usd": 0
     }
   ],
@@ -328,6 +329,12 @@
       "agent": "director",
       "level": "warn",
       "msg": "p-20261220-saas-2-0c0p stopped early"
+    },
+    {
+      "t": "2026-12-20T16:52:13.658Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261220-saas-1-go3d stopped early"
     },
     {
       "t": "2026-12-19T15:41:50.347Z",
