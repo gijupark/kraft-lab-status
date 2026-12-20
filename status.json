@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-19T16:15:54.634Z",
+  "updated_at": "2026-12-20T15:47:21.393Z",
   "loop": {
-    "state": "idle",
-    "cycle_id": "2026-12-19",
-    "phase": "analyze",
-    "started_at": null,
-    "next_run_at": "2026-12-20T10:37:00.000Z"
+    "state": "running",
+    "cycle_id": "2026-12-20",
+    "phase": "build",
+    "started_at": "2026-12-20T15:47:21.393Z",
+    "next_run_at": "2026-12-21T10:37:00.000Z"
   },
   "budget": {
     "day_cap_usd": 13,
-    "spent_today_usd": 9.6734,
+    "spent_today_usd": 0,
     "sdk_credit_used_usd": 10.8498,
     "api_used_usd": 0,
     "month_spent_usd": 10.8494,
@@ -24,7 +24,58 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [],
+  "agents": [
+    {
+      "id": "builder-1",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: 2048-style number merge",
+      "project_id": "",
+      "started_at": "2026-12-20T15:47:21.393Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-2",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: freelancer time tracking",
+      "project_id": "",
+      "started_at": "2026-12-20T15:47:21.393Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-3",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: workout log",
+      "project_id": "",
+      "started_at": "2026-12-20T15:47:21.393Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-4",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: whack-a-mole",
+      "project_id": "",
+      "started_at": "2026-12-20T15:47:21.393Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-5",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: gym class sign-ups",
+      "project_id": "",
+      "started_at": "2026-12-20T15:47:21.393Z",
+      "tokens": 0,
+      "cost_usd": 0
+    }
+  ],
   "projects": [
     {
       "id": "p-20261219-web_game-3-p6uv",
