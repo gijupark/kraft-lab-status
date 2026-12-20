@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-20T16:58:46.164Z",
+  "updated_at": "2026-12-20T16:59:44.645Z",
   "loop": {
-    "state": "running",
+    "state": "idle",
     "cycle_id": "2026-12-20",
-    "phase": "build",
-    "started_at": "2026-12-20T16:58:46.164Z",
+    "phase": "analyze",
+    "started_at": null,
     "next_run_at": "2026-12-21T10:37:00.000Z"
   },
   "budget": {
@@ -24,31 +24,22 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [
-    {
-      "id": "builder-1",
-      "role": "builder",
-      "status": "working",
-      "task": "web app: Choir sign-ups",
-      "project_id": "",
-      "started_at": "2026-12-20T16:58:46.164Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-2",
-      "role": "builder",
-      "status": "working",
-      "task": "web game: minesweeper",
-      "project_id": "",
-      "started_at": "2026-12-20T16:58:46.164Z",
-      "tokens": 0,
-      "cost_usd": 0
-    }
-  ],
+  "agents": [],
   "projects": [
     {
       "id": "p-20261220-web_game-4-xxov",
+      "persona": "",
+      "domain": "web_game",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "p-20261220-web_game-2-lost-50653588189",
       "persona": "",
       "domain": "web_game",
       "brief_title": "",
@@ -73,6 +64,18 @@
     },
     {
       "id": "p-20261220-web_app-3-dxkn",
+      "persona": "",
+      "domain": "web_app",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "p-20261220-web_app-1-lost-50653588189",
       "persona": "",
       "domain": "web_app",
       "brief_title": "",
@@ -266,18 +269,6 @@
       "cost_usd": 0,
       "template_version": "v1",
       "date": "2026-12-18"
-    },
-    {
-      "id": "p-20261218-dev-snake-vt32",
-      "persona": "Devon, builder",
-      "domain": "web_game",
-      "brief_title": "Snake with power-ups",
-      "stage": "interview",
-      "v1cs": null,
-      "failures": [],
-      "cost_usd": 0.3669,
-      "template_version": "v1",
-      "date": "2026-12-18"
     }
   ],
   "failure_clusters": [
@@ -316,7 +307,7 @@
       "template_version": "v1",
       "v1cs_rate": null,
       "n": 0,
-      "loops": 6,
+      "loops": 8,
       "cost_usd": 0
     }
   ],
@@ -326,6 +317,12 @@
       "agent": "director",
       "level": "warn",
       "msg": "p-20261220-web_game-4-xxov stopped early"
+    },
+    {
+      "t": "2026-12-20T00:00:00Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261220-web_game-2-lost-50653588189 stopped early"
     },
     {
       "t": "2026-12-20T15:48:16.554Z",
@@ -338,6 +335,12 @@
       "agent": "director",
       "level": "warn",
       "msg": "p-20261220-web_app-3-dxkn stopped early"
+    },
+    {
+      "t": "2026-12-20T00:00:00Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261220-web_app-1-lost-50653588189 stopped early"
     },
     {
       "t": "2026-12-20T15:48:28.227Z",
@@ -428,12 +431,6 @@
       "agent": "director",
       "level": "warn",
       "msg": "p-20261218-maya-habits-izxm stopped early"
-    },
-    {
-      "t": "2026-12-18T00:00:00Z",
-      "agent": "director",
-      "level": "warn",
-      "msg": "p-20261218-dev-snake-vt32 stopped early"
     }
   ],
   "alerts": []
