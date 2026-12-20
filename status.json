@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-20T15:47:21.393Z",
+  "updated_at": "2026-12-20T15:49:04.314Z",
   "loop": {
-    "state": "running",
+    "state": "idle",
     "cycle_id": "2026-12-20",
-    "phase": "build",
-    "started_at": "2026-12-20T15:47:21.393Z",
+    "phase": "analyze",
+    "started_at": null,
     "next_run_at": "2026-12-21T10:37:00.000Z"
   },
   "budget": {
@@ -24,59 +24,68 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [
-    {
-      "id": "builder-1",
-      "role": "builder",
-      "status": "working",
-      "task": "web game: 2048-style number merge",
-      "project_id": "",
-      "started_at": "2026-12-20T15:47:21.393Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-2",
-      "role": "builder",
-      "status": "working",
-      "task": "saas: freelancer time tracking",
-      "project_id": "",
-      "started_at": "2026-12-20T15:47:21.393Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-3",
-      "role": "builder",
-      "status": "working",
-      "task": "web app: workout log",
-      "project_id": "",
-      "started_at": "2026-12-20T15:47:21.393Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-4",
-      "role": "builder",
-      "status": "working",
-      "task": "web game: whack-a-mole",
-      "project_id": "",
-      "started_at": "2026-12-20T15:47:21.393Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-5",
-      "role": "builder",
-      "status": "working",
-      "task": "saas: gym class sign-ups",
-      "project_id": "",
-      "started_at": "2026-12-20T15:47:21.393Z",
-      "tokens": 0,
-      "cost_usd": 0
-    }
-  ],
+  "agents": [],
   "projects": [
+    {
+      "id": "p-20261220-web_game-4-xxov",
+      "persona": "",
+      "domain": "web_game",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "p-20261220-web_game-1-nnk9",
+      "persona": "",
+      "domain": "web_game",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "p-20261220-web_app-3-dxkn",
+      "persona": "",
+      "domain": "web_app",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "p-20261220-saas-5-vaeo",
+      "persona": "",
+      "domain": "saas",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "p-20261220-saas-2-0c0p",
+      "persona": "",
+      "domain": "saas",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-20"
+    },
     {
       "id": "p-20261219-web_game-3-p6uv",
       "persona": "Marisol, builder",
@@ -242,13 +251,13 @@
     {
       "category": "does_not_run",
       "count": 1,
-      "share": 0.08,
+      "share": 0.06,
       "trend": "up"
     },
     {
       "category": "missing_feature",
       "count": 1,
-      "share": 0.08,
+      "share": 0.06,
       "trend": "up"
     }
   ],
@@ -268,9 +277,47 @@
       "n": 4,
       "loops": 9,
       "cost_usd": 9.6734
+    },
+    {
+      "date": "2026-12-20",
+      "template_version": "v1",
+      "v1cs_rate": null,
+      "n": 0,
+      "loops": 5,
+      "cost_usd": 0
     }
   ],
   "events": [
+    {
+      "t": "2026-12-20T15:48:30.887Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261220-web_game-4-xxov stopped early"
+    },
+    {
+      "t": "2026-12-20T15:48:16.554Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261220-web_game-1-nnk9 stopped early"
+    },
+    {
+      "t": "2026-12-20T15:48:27.605Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261220-web_app-3-dxkn stopped early"
+    },
+    {
+      "t": "2026-12-20T15:48:28.227Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261220-saas-5-vaeo stopped early"
+    },
+    {
+      "t": "2026-12-20T15:48:39.755Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261220-saas-2-0c0p stopped early"
+    },
     {
       "t": "2026-12-19T15:41:50.347Z",
       "agent": "grader",
