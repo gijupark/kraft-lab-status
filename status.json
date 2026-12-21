@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-21T19:54:55.232Z",
+  "updated_at": "2026-12-21T19:56:35.920Z",
   "loop": {
-    "state": "running",
+    "state": "idle",
     "cycle_id": "2026-12-21",
-    "phase": "build",
-    "started_at": "2026-12-21T19:54:55.232Z",
+    "phase": "analyze",
+    "started_at": null,
     "next_run_at": "2026-12-22T10:37:00.000Z"
   },
   "budget": {
@@ -24,59 +24,68 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [
-    {
-      "id": "builder-1",
-      "role": "builder",
-      "status": "working",
-      "task": "web app: pet care log",
-      "project_id": "",
-      "started_at": "2026-12-21T19:54:55.232Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-2",
-      "role": "builder",
-      "status": "working",
-      "task": "web game: word guessing",
-      "project_id": "",
-      "started_at": "2026-12-21T19:54:55.232Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-3",
-      "role": "builder",
-      "status": "working",
-      "task": "saas: shared expense splitting",
-      "project_id": "",
-      "started_at": "2026-12-21T19:54:55.232Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-4",
-      "role": "builder",
-      "status": "working",
-      "task": "web app: gift ideas list",
-      "project_id": "",
-      "started_at": "2026-12-21T19:54:55.232Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-5",
-      "role": "builder",
-      "status": "working",
-      "task": "web game: endless runner",
-      "project_id": "",
-      "started_at": "2026-12-21T19:54:55.232Z",
-      "tokens": 0,
-      "cost_usd": 0
-    }
-  ],
+  "agents": [],
   "projects": [
+    {
+      "id": "p-20261221-web_game-5-4tz2",
+      "persona": "",
+      "domain": "web_game",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "p-20261221-web_game-2-b8p3",
+      "persona": "",
+      "domain": "web_game",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "p-20261221-web_app-4-6al8",
+      "persona": "",
+      "domain": "web_app",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "p-20261221-web_app-1-xy71",
+      "persona": "",
+      "domain": "web_app",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "p-20261221-saas-3-lmez",
+      "persona": "",
+      "domain": "saas",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-21"
+    },
     {
       "id": "p-20261220-web_game-4-xxov",
       "persona": "",
@@ -260,66 +269,6 @@
       "cost_usd": 1.0043,
       "template_version": "v1",
       "date": "2026-12-19"
-    },
-    {
-      "id": "p-20261219-priya-invoices-zzql",
-      "persona": "Priya, developer",
-      "domain": "saas",
-      "brief_title": "Freelancer invoice tracker",
-      "stage": "done",
-      "v1cs": null,
-      "failures": [],
-      "cost_usd": 1.5916,
-      "template_version": "v1",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "p-20261219-priya-invoices-qive",
-      "persona": "Priya, developer",
-      "domain": "saas",
-      "brief_title": "Freelancer invoice tracker",
-      "stage": "interview",
-      "v1cs": null,
-      "failures": [],
-      "cost_usd": 0.4532,
-      "template_version": "v1",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "p-20261219-maya-habits-nv5e",
-      "persona": "Maya, beginner",
-      "domain": "web_app",
-      "brief_title": "Habit tracker",
-      "stage": "done",
-      "v1cs": null,
-      "failures": [],
-      "cost_usd": 0.8552,
-      "template_version": "v1",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "p-20261219-dev-snake-50kz",
-      "persona": "Devon, builder",
-      "domain": "web_game",
-      "brief_title": "Snake with power-ups",
-      "stage": "done",
-      "v1cs": null,
-      "failures": [],
-      "cost_usd": 0.7542,
-      "template_version": "v1",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "p-20261218-maya-habits-xqlq",
-      "persona": "Maya, beginner",
-      "domain": "web_app",
-      "brief_title": "Habit tracker",
-      "stage": "interview",
-      "v1cs": null,
-      "failures": [],
-      "cost_usd": 0.3799,
-      "template_version": "v1",
-      "date": "2026-12-18"
     }
   ],
   "failure_clusters": [
@@ -360,9 +309,47 @@
       "n": 0,
       "loops": 10,
       "cost_usd": 0
+    },
+    {
+      "date": "2026-12-21",
+      "template_version": "v1",
+      "v1cs_rate": null,
+      "n": 0,
+      "loops": 5,
+      "cost_usd": 0
     }
   ],
   "events": [
+    {
+      "t": "2026-12-21T19:56:01.240Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261221-web_game-5-4tz2 stopped early"
+    },
+    {
+      "t": "2026-12-21T19:55:58.907Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261221-web_game-2-b8p3 stopped early"
+    },
+    {
+      "t": "2026-12-21T19:56:14.173Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261221-web_app-4-6al8 stopped early"
+    },
+    {
+      "t": "2026-12-21T19:56:07.802Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261221-web_app-1-xy71 stopped early"
+    },
+    {
+      "t": "2026-12-21T19:56:09.243Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261221-saas-3-lmez stopped early"
+    },
     {
       "t": "2026-12-20T15:48:30.887Z",
       "agent": "director",
@@ -452,36 +439,6 @@
       "agent": "grader",
       "level": "info",
       "msg": "Team Task Board: not clean, blocker"
-    },
-    {
-      "t": "2026-12-19T00:00:00Z",
-      "agent": "grader",
-      "level": "info",
-      "msg": "Freelancer invoice tracker: not scored, runs clean"
-    },
-    {
-      "t": "2026-12-19T00:00:00Z",
-      "agent": "director",
-      "level": "warn",
-      "msg": "p-20261219-priya-invoices-qive stopped early"
-    },
-    {
-      "t": "2026-12-19T00:00:00Z",
-      "agent": "grader",
-      "level": "info",
-      "msg": "Habit tracker: not scored, runs clean"
-    },
-    {
-      "t": "2026-12-19T00:00:00Z",
-      "agent": "grader",
-      "level": "info",
-      "msg": "Snake with power-ups: not scored, runs clean"
-    },
-    {
-      "t": "2026-12-18T00:00:00Z",
-      "agent": "director",
-      "level": "warn",
-      "msg": "p-20261218-maya-habits-xqlq stopped early"
     }
   ],
   "alerts": []
