@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-20T17:20:41.693Z",
+  "updated_at": "2026-12-21T19:54:55.232Z",
   "loop": {
-    "state": "idle",
-    "cycle_id": "2026-12-20",
-    "phase": "analyze",
-    "started_at": null,
-    "next_run_at": "2026-12-21T10:37:00.000Z"
+    "state": "running",
+    "cycle_id": "2026-12-21",
+    "phase": "build",
+    "started_at": "2026-12-21T19:54:55.232Z",
+    "next_run_at": "2026-12-22T10:37:00.000Z"
   },
   "budget": {
     "day_cap_usd": 13,
@@ -24,7 +24,58 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [],
+  "agents": [
+    {
+      "id": "builder-1",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: pet care log",
+      "project_id": "",
+      "started_at": "2026-12-21T19:54:55.232Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-2",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: word guessing",
+      "project_id": "",
+      "started_at": "2026-12-21T19:54:55.232Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-3",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: shared expense splitting",
+      "project_id": "",
+      "started_at": "2026-12-21T19:54:55.232Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-4",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: gift ideas list",
+      "project_id": "",
+      "started_at": "2026-12-21T19:54:55.232Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-5",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: endless runner",
+      "project_id": "",
+      "started_at": "2026-12-21T19:54:55.232Z",
+      "tokens": 0,
+      "cost_usd": 0
+    }
+  ],
   "projects": [
     {
       "id": "p-20261220-web_game-4-xxov",
