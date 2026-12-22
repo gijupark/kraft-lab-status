@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-22T17:39:13.747Z",
+  "updated_at": "2026-12-22T17:44:32.157Z",
   "loop": {
-    "state": "running",
+    "state": "idle",
     "cycle_id": "2026-12-22",
-    "phase": "build",
-    "started_at": "2026-12-22T17:39:13.747Z",
+    "phase": "analyze",
+    "started_at": null,
     "next_run_at": "2026-12-23T10:37:00.000Z"
   },
   "budget": {
@@ -24,59 +24,68 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [
-    {
-      "id": "builder-1",
-      "role": "builder",
-      "status": "working",
-      "task": "saas: job application tracker",
-      "project_id": "",
-      "started_at": "2026-12-22T17:39:13.747Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-2",
-      "role": "builder",
-      "status": "working",
-      "task": "web app: chore rota for flatmates",
-      "project_id": "",
-      "started_at": "2026-12-22T17:39:13.747Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-3",
-      "role": "builder",
-      "status": "working",
-      "task": "web game: minesweeper",
-      "project_id": "",
-      "started_at": "2026-12-22T17:39:13.747Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-4",
-      "role": "builder",
-      "status": "working",
-      "task": "saas: inventory for a small shop",
-      "project_id": "",
-      "started_at": "2026-12-22T17:39:13.747Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-5",
-      "role": "builder",
-      "status": "working",
-      "task": "web app: study flashcards",
-      "project_id": "",
-      "started_at": "2026-12-22T17:39:13.747Z",
-      "tokens": 0,
-      "cost_usd": 0
-    }
-  ],
+  "agents": [],
   "projects": [
+    {
+      "id": "p-20261222-web_game-3-5t43",
+      "persona": "",
+      "domain": "web_game",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "p-20261222-web_app-5-9ee3",
+      "persona": "",
+      "domain": "web_app",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "p-20261222-web_app-2-qf19",
+      "persona": "",
+      "domain": "web_app",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "p-20261222-saas-4-0b4i",
+      "persona": "",
+      "domain": "saas",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "p-20261222-saas-1-mqvp",
+      "persona": "",
+      "domain": "saas",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-22"
+    },
     {
       "id": "p-20261221-web_game-5-4tz2",
       "persona": "",
@@ -256,83 +265,19 @@
       "cost_usd": 0,
       "template_version": "v1",
       "date": "2026-12-20"
-    },
-    {
-      "id": "p-20261219-web_game-3-p6uv",
-      "persona": "Marisol, builder",
-      "domain": "web_game",
-      "brief_title": "Keystroke Sprint",
-      "stage": "done",
-      "v1cs": 0,
-      "failures": [
-        "missing_feature"
-      ],
-      "cost_usd": 0.7818,
-      "template_version": "v1",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "p-20261219-web_game-1-ronf",
-      "persona": "Tobin, builder",
-      "domain": "web_game",
-      "brief_title": "Rooftop Courier Dash",
-      "stage": "done",
-      "v1cs": 1,
-      "failures": [],
-      "cost_usd": 1.811,
-      "template_version": "v1",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "p-20261219-web_app-2-ek5v",
-      "persona": "Tobias, beginner",
-      "domain": "web_app",
-      "brief_title": "Trip Packing Checklist",
-      "stage": "done",
-      "v1cs": 1,
-      "failures": [],
-      "cost_usd": 0.7037,
-      "template_version": "v1",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "p-20261219-saas-4-8i4u",
-      "persona": "Odile, developer",
-      "domain": "saas",
-      "brief_title": "Customer Feedback Inbox",
-      "stage": "done",
-      "v1cs": null,
-      "failures": [],
-      "cost_usd": 1.7184,
-      "template_version": "v1",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "p-20261219-saas-1-avmt",
-      "persona": "Mara, builder",
-      "domain": "saas",
-      "brief_title": "Team Task Board",
-      "stage": "done",
-      "v1cs": 0,
-      "failures": [
-        "does_not_run"
-      ],
-      "cost_usd": 1.0043,
-      "template_version": "v1",
-      "date": "2026-12-19"
     }
   ],
   "failure_clusters": [
     {
       "category": "does_not_run",
       "count": 1,
-      "share": 0.04,
+      "share": 0.03,
       "trend": "up"
     },
     {
       "category": "missing_feature",
       "count": 1,
-      "share": 0.04,
+      "share": 0.03,
       "trend": "up"
     }
   ],
@@ -368,9 +313,47 @@
       "n": 0,
       "loops": 5,
       "cost_usd": 0
+    },
+    {
+      "date": "2026-12-22",
+      "template_version": "v1",
+      "v1cs_rate": null,
+      "n": 0,
+      "loops": 5,
+      "cost_usd": 0
     }
   ],
   "events": [
+    {
+      "t": "2026-12-22T17:40:16.882Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261222-web_game-3-5t43 stopped early"
+    },
+    {
+      "t": "2026-12-22T17:40:28.840Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261222-web_app-5-9ee3 stopped early"
+    },
+    {
+      "t": "2026-12-22T17:43:29.067Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261222-web_app-2-qf19 stopped early"
+    },
+    {
+      "t": "2026-12-22T17:44:10.049Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261222-saas-4-0b4i stopped early"
+    },
+    {
+      "t": "2026-12-22T17:40:28.674Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261222-saas-1-mqvp stopped early"
+    },
     {
       "t": "2026-12-21T19:56:01.240Z",
       "agent": "director",
@@ -460,36 +443,6 @@
       "agent": "director",
       "level": "warn",
       "msg": "p-20261220-saas-1-go3d stopped early"
-    },
-    {
-      "t": "2026-12-19T15:41:50.347Z",
-      "agent": "grader",
-      "level": "info",
-      "msg": "Keystroke Sprint: not clean, major"
-    },
-    {
-      "t": "2026-12-19T00:00:00Z",
-      "agent": "grader",
-      "level": "info",
-      "msg": "Rooftop Courier Dash: clean first build"
-    },
-    {
-      "t": "2026-12-19T15:41:33.633Z",
-      "agent": "grader",
-      "level": "info",
-      "msg": "Trip Packing Checklist: clean first build"
-    },
-    {
-      "t": "2026-12-19T16:15:30.677Z",
-      "agent": "grader",
-      "level": "info",
-      "msg": "Customer Feedback Inbox: not scored, runs clean"
-    },
-    {
-      "t": "2026-12-19T15:45:15.670Z",
-      "agent": "grader",
-      "level": "info",
-      "msg": "Team Task Board: not clean, blocker"
     }
   ],
   "alerts": []
