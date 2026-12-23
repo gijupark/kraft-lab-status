@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-22T17:44:32.157Z",
+  "updated_at": "2026-12-23T17:30:22.580Z",
   "loop": {
-    "state": "idle",
-    "cycle_id": "2026-12-22",
-    "phase": "analyze",
-    "started_at": null,
-    "next_run_at": "2026-12-23T10:37:00.000Z"
+    "state": "running",
+    "cycle_id": "2026-12-23",
+    "phase": "build",
+    "started_at": "2026-12-23T17:30:22.580Z",
+    "next_run_at": "2026-12-24T10:37:00.000Z"
   },
   "budget": {
     "day_cap_usd": 13,
@@ -24,7 +24,58 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [],
+  "agents": [
+    {
+      "id": "builder-1",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: tic-tac-toe against the computer",
+      "project_id": "",
+      "started_at": "2026-12-23T17:30:22.580Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-2",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: tutoring session scheduler",
+      "project_id": "",
+      "started_at": "2026-12-23T17:30:22.580Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-3",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: simple budget",
+      "project_id": "",
+      "started_at": "2026-12-23T17:30:22.580Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-4",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: falling blocks",
+      "project_id": "",
+      "started_at": "2026-12-23T17:30:22.580Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-5",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: equipment lending register",
+      "project_id": "",
+      "started_at": "2026-12-23T17:30:22.580Z",
+      "tokens": 0,
+      "cost_usd": 0
+    }
+  ],
   "projects": [
     {
       "id": "p-20261222-web_game-3-5t43",
