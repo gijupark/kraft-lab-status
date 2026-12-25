@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-24T17:28:32.730Z",
+  "updated_at": "2026-12-25T17:20:54.674Z",
   "loop": {
-    "state": "idle",
-    "cycle_id": "2026-12-24",
-    "phase": "analyze",
-    "started_at": null,
-    "next_run_at": "2026-12-25T10:37:00.000Z"
+    "state": "running",
+    "cycle_id": "2026-12-25",
+    "phase": "build",
+    "started_at": "2026-12-25T17:20:54.674Z",
+    "next_run_at": "2026-12-26T10:37:00.000Z"
   },
   "budget": {
     "day_cap_usd": 13,
@@ -24,7 +24,58 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [],
+  "agents": [
+    {
+      "id": "builder-1",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: event guest list manager",
+      "project_id": "",
+      "started_at": "2026-12-25T17:20:54.674Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-2",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: movie watchlist",
+      "project_id": "",
+      "started_at": "2026-12-25T17:20:54.674Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-3",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: asteroids-style shooter",
+      "project_id": "",
+      "started_at": "2026-12-25T17:20:54.674Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-4",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: maintenance requests for a landlord",
+      "project_id": "",
+      "started_at": "2026-12-25T17:20:54.674Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-5",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: moving-house checklist",
+      "project_id": "",
+      "started_at": "2026-12-25T17:20:54.674Z",
+      "tokens": 0,
+      "cost_usd": 0
+    }
+  ],
   "projects": [
     {
       "id": "p-20261224-web_game-5-hpy8",
