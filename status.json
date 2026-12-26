@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-25T17:22:28.192Z",
+  "updated_at": "2026-12-26T16:36:48.748Z",
   "loop": {
-    "state": "idle",
-    "cycle_id": "2026-12-25",
-    "phase": "analyze",
-    "started_at": null,
-    "next_run_at": "2026-12-26T10:37:00.000Z"
+    "state": "running",
+    "cycle_id": "2026-12-26",
+    "phase": "build",
+    "started_at": "2026-12-26T16:36:48.748Z",
+    "next_run_at": "2026-12-27T10:37:00.000Z"
   },
   "budget": {
     "day_cap_usd": 13,
@@ -24,7 +24,58 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [],
+  "agents": [
+    {
+      "id": "builder-1",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: quiz show",
+      "project_id": "",
+      "started_at": "2026-12-26T16:36:48.748Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-2",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: volunteer shift planner",
+      "project_id": "",
+      "started_at": "2026-12-26T16:36:48.748Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-3",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: baby feeding log",
+      "project_id": "",
+      "started_at": "2026-12-26T16:36:48.748Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-4",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: connect four against the computer",
+      "project_id": "",
+      "started_at": "2026-12-26T16:36:48.748Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-5",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: course notes with private folders",
+      "project_id": "",
+      "started_at": "2026-12-26T16:36:48.748Z",
+      "tokens": 0,
+      "cost_usd": 0
+    }
+  ],
   "projects": [
     {
       "id": "p-20261225-web_game-3-ku3r",
@@ -272,13 +323,13 @@
       "category": "does_not_run",
       "count": 1,
       "share": 0.02,
-      "trend": "up"
+      "trend": "down"
     },
     {
       "category": "missing_feature",
       "count": 1,
       "share": 0.02,
-      "trend": "up"
+      "trend": "down"
     }
   ],
   "metrics_history": [
