@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-26T16:38:21.911Z",
+  "updated_at": "2026-12-27T17:04:36.763Z",
   "loop": {
-    "state": "idle",
-    "cycle_id": "2026-12-26",
-    "phase": "analyze",
-    "started_at": null,
-    "next_run_at": "2026-12-27T10:37:00.000Z"
+    "state": "running",
+    "cycle_id": "2026-12-27",
+    "phase": "build",
+    "started_at": "2026-12-27T17:04:36.763Z",
+    "next_run_at": "2026-12-28T10:37:00.000Z"
   },
   "budget": {
     "day_cap_usd": 13,
@@ -24,7 +24,58 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [],
+  "agents": [
+    {
+      "id": "builder-1",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: language vocabulary list",
+      "project_id": "",
+      "started_at": "2026-12-27T17:04:36.763Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-2",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: pong against the computer",
+      "project_id": "",
+      "started_at": "2026-12-27T17:04:36.763Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-3",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: subscription cost tracker",
+      "project_id": "",
+      "started_at": "2026-12-27T17:04:36.763Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-4",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: unit and cooking converter",
+      "project_id": "",
+      "started_at": "2026-12-27T17:04:36.763Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-5",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: tower stacking",
+      "project_id": "",
+      "started_at": "2026-12-27T17:04:36.763Z",
+      "tokens": 0,
+      "cost_usd": 0
+    }
+  ],
   "projects": [
     {
       "id": "p-20261226-web_game-4-dhnc",
