@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-28T21:03:21.496Z",
+  "updated_at": "2026-12-28T21:05:22.968Z",
   "loop": {
-    "state": "running",
+    "state": "idle",
     "cycle_id": "2026-12-28",
-    "phase": "build",
-    "started_at": "2026-12-28T21:03:21.496Z",
+    "phase": "analyze",
+    "started_at": null,
     "next_run_at": "2026-12-29T10:37:00.000Z"
   },
   "budget": {
@@ -24,59 +24,68 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [
-    {
-      "id": "builder-1",
-      "role": "builder",
-      "status": "working",
-      "task": "saas: restaurant waitlist",
-      "project_id": "",
-      "started_at": "2026-12-28T21:03:21.496Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-2",
-      "role": "builder",
-      "status": "working",
-      "task": "web app: meeting cost timer",
-      "project_id": "",
-      "started_at": "2026-12-28T21:03:21.496Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-3",
-      "role": "builder",
-      "status": "working",
-      "task": "web game: simon-style sequence memory",
-      "project_id": "",
-      "started_at": "2026-12-28T21:03:21.496Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-4",
-      "role": "builder",
-      "status": "working",
-      "task": "saas: bug tracker for a small team",
-      "project_id": "",
-      "started_at": "2026-12-28T21:03:21.496Z",
-      "tokens": 0,
-      "cost_usd": 0
-    },
-    {
-      "id": "builder-5",
-      "role": "builder",
-      "status": "working",
-      "task": "web app: mood journal",
-      "project_id": "",
-      "started_at": "2026-12-28T21:03:21.496Z",
-      "tokens": 0,
-      "cost_usd": 0
-    }
-  ],
+  "agents": [],
   "projects": [
+    {
+      "id": "p-20261228-web_game-3-3ozt",
+      "persona": "",
+      "domain": "web_game",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "p-20261228-web_app-5-rpig",
+      "persona": "",
+      "domain": "web_app",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "p-20261228-web_app-2-vuin",
+      "persona": "",
+      "domain": "web_app",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "p-20261228-saas-4-7xe5",
+      "persona": "",
+      "domain": "saas",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "p-20261228-saas-1-aia6",
+      "persona": "",
+      "domain": "saas",
+      "brief_title": "",
+      "stage": "persona",
+      "v1cs": null,
+      "failures": [],
+      "cost_usd": 0,
+      "template_version": "v1",
+      "date": "2026-12-28"
+    },
     {
       "id": "p-20261227-web_game-5-rgw9",
       "persona": "",
@@ -256,66 +265,6 @@
       "cost_usd": 0,
       "template_version": "v1",
       "date": "2026-12-25"
-    },
-    {
-      "id": "p-20261224-web_game-5-hpy8",
-      "persona": "",
-      "domain": "web_game",
-      "brief_title": "",
-      "stage": "persona",
-      "v1cs": null,
-      "failures": [],
-      "cost_usd": 0,
-      "template_version": "v1",
-      "date": "2026-12-24"
-    },
-    {
-      "id": "p-20261224-web_game-2-85sc",
-      "persona": "",
-      "domain": "web_game",
-      "brief_title": "",
-      "stage": "persona",
-      "v1cs": null,
-      "failures": [],
-      "cost_usd": 0,
-      "template_version": "v1",
-      "date": "2026-12-24"
-    },
-    {
-      "id": "p-20261224-web_app-4-loat",
-      "persona": "",
-      "domain": "web_app",
-      "brief_title": "",
-      "stage": "persona",
-      "v1cs": null,
-      "failures": [],
-      "cost_usd": 0,
-      "template_version": "v1",
-      "date": "2026-12-24"
-    },
-    {
-      "id": "p-20261224-web_app-1-nrmu",
-      "persona": "",
-      "domain": "web_app",
-      "brief_title": "",
-      "stage": "persona",
-      "v1cs": null,
-      "failures": [],
-      "cost_usd": 0,
-      "template_version": "v1",
-      "date": "2026-12-24"
-    },
-    {
-      "id": "p-20261224-saas-3-bytt",
-      "persona": "",
-      "domain": "saas",
-      "brief_title": "",
-      "stage": "persona",
-      "v1cs": null,
-      "failures": [],
-      "cost_usd": 0,
-      "template_version": "v1",
-      "date": "2026-12-24"
     }
   ],
   "failure_clusters": [
@@ -412,9 +361,47 @@
       "n": 0,
       "loops": 5,
       "cost_usd": 0
+    },
+    {
+      "date": "2026-12-28",
+      "template_version": "v1",
+      "v1cs_rate": null,
+      "n": 0,
+      "loops": 5,
+      "cost_usd": 0
     }
   ],
   "events": [
+    {
+      "t": "2026-12-28T21:04:25.468Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261228-web_game-3-3ozt stopped early"
+    },
+    {
+      "t": "2026-12-28T21:04:18.012Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261228-web_app-5-rpig stopped early"
+    },
+    {
+      "t": "2026-12-28T21:05:02.737Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261228-web_app-2-vuin stopped early"
+    },
+    {
+      "t": "2026-12-28T21:04:34.760Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261228-saas-4-7xe5 stopped early"
+    },
+    {
+      "t": "2026-12-28T21:04:30.143Z",
+      "agent": "director",
+      "level": "warn",
+      "msg": "p-20261228-saas-1-aia6 stopped early"
+    },
     {
       "t": "2026-12-27T17:05:32.605Z",
       "agent": "director",
@@ -504,36 +491,6 @@
       "agent": "director",
       "level": "warn",
       "msg": "p-20261225-saas-1-ettu stopped early"
-    },
-    {
-      "t": "2026-12-24T17:26:26.482Z",
-      "agent": "director",
-      "level": "warn",
-      "msg": "p-20261224-web_game-5-hpy8 stopped early"
-    },
-    {
-      "t": "2026-12-24T17:26:23.906Z",
-      "agent": "director",
-      "level": "warn",
-      "msg": "p-20261224-web_game-2-85sc stopped early"
-    },
-    {
-      "t": "2026-12-24T17:26:23.975Z",
-      "agent": "director",
-      "level": "warn",
-      "msg": "p-20261224-web_app-4-loat stopped early"
-    },
-    {
-      "t": "2026-12-24T17:28:14.859Z",
-      "agent": "director",
-      "level": "warn",
-      "msg": "p-20261224-web_app-1-nrmu stopped early"
-    },
-    {
-      "t": "2026-12-24T17:26:27.399Z",
-      "agent": "director",
-      "level": "warn",
-      "msg": "p-20261224-saas-3-bytt stopped early"
     }
   ],
   "alerts": []
