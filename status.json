@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T17:06:12.260Z",
+  "updated_at": "2026-12-28T21:03:21.496Z",
   "loop": {
-    "state": "idle",
-    "cycle_id": "2026-12-27",
-    "phase": "analyze",
-    "started_at": null,
-    "next_run_at": "2026-12-28T10:37:00.000Z"
+    "state": "running",
+    "cycle_id": "2026-12-28",
+    "phase": "build",
+    "started_at": "2026-12-28T21:03:21.496Z",
+    "next_run_at": "2026-12-29T10:37:00.000Z"
   },
   "budget": {
     "day_cap_usd": 13,
@@ -24,7 +24,58 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [],
+  "agents": [
+    {
+      "id": "builder-1",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: restaurant waitlist",
+      "project_id": "",
+      "started_at": "2026-12-28T21:03:21.496Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-2",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: meeting cost timer",
+      "project_id": "",
+      "started_at": "2026-12-28T21:03:21.496Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-3",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: simon-style sequence memory",
+      "project_id": "",
+      "started_at": "2026-12-28T21:03:21.496Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-4",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: bug tracker for a small team",
+      "project_id": "",
+      "started_at": "2026-12-28T21:03:21.496Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-5",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: mood journal",
+      "project_id": "",
+      "started_at": "2026-12-28T21:03:21.496Z",
+      "tokens": 0,
+      "cost_usd": 0
+    }
+  ],
   "projects": [
     {
       "id": "p-20261227-web_game-5-rgw9",
