@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-28T21:05:22.968Z",
+  "updated_at": "2026-12-29T18:15:18.262Z",
   "loop": {
-    "state": "idle",
-    "cycle_id": "2026-12-28",
-    "phase": "analyze",
-    "started_at": null,
-    "next_run_at": "2026-12-29T10:37:00.000Z"
+    "state": "running",
+    "cycle_id": "2026-12-29",
+    "phase": "build",
+    "started_at": "2026-12-29T18:15:18.262Z",
+    "next_run_at": "2026-12-30T10:37:00.000Z"
   },
   "budget": {
     "day_cap_usd": 13,
@@ -24,7 +24,58 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [],
+  "agents": [
+    {
+      "id": "builder-1",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: bubble popping",
+      "project_id": "",
+      "started_at": "2026-12-29T18:15:18.262Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-2",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: content calendar",
+      "project_id": "",
+      "started_at": "2026-12-29T18:15:18.262Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-3",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: car maintenance log",
+      "project_id": "",
+      "started_at": "2026-12-29T18:15:18.262Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-4",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: sliding tile puzzle",
+      "project_id": "",
+      "started_at": "2026-12-29T18:15:18.262Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-5",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: pet-sitting client manager",
+      "project_id": "",
+      "started_at": "2026-12-29T18:15:18.262Z",
+      "tokens": 0,
+      "cost_usd": 0
+    }
+  ],
   "projects": [
     {
       "id": "p-20261228-web_game-3-3ozt",
