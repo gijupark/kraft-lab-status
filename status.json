@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-30T20:13:52.511Z",
+  "updated_at": "2026-12-31T18:03:02.206Z",
   "loop": {
-    "state": "idle",
-    "cycle_id": "2026-12-30",
-    "phase": "analyze",
-    "started_at": null,
-    "next_run_at": "2026-12-31T10:37:00.000Z"
+    "state": "running",
+    "cycle_id": "2026-12-31",
+    "phase": "build",
+    "started_at": "2026-12-31T18:03:02.206Z",
+    "next_run_at": "2027-01-01T10:37:00.000Z"
   },
   "budget": {
     "day_cap_usd": 13,
@@ -24,7 +24,58 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [],
+  "agents": [
+    {
+      "id": "builder-1",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: membership roster for a club",
+      "project_id": "",
+      "started_at": "2026-12-31T18:03:02.206Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-2",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: quote collection",
+      "project_id": "",
+      "started_at": "2026-12-31T18:03:02.206Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-3",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: hangman",
+      "project_id": "",
+      "started_at": "2026-12-31T18:03:02.206Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-4",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: quote builder for a tradesperson",
+      "project_id": "",
+      "started_at": "2026-12-31T18:03:02.206Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-5",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: pomodoro timer with history",
+      "project_id": "",
+      "started_at": "2026-12-31T18:03:02.206Z",
+      "tokens": 0,
+      "cost_usd": 0
+    }
+  ],
   "projects": [
     {
       "id": "p-20261230-web_game-5-xqkk",
