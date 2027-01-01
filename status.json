@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-31T18:04:32.815Z",
+  "updated_at": "2027-01-01T18:27:17.943Z",
   "loop": {
-    "state": "idle",
-    "cycle_id": "2026-12-31",
-    "phase": "analyze",
-    "started_at": null,
-    "next_run_at": "2027-01-01T10:37:00.000Z"
+    "state": "running",
+    "cycle_id": "2027-01-01",
+    "phase": "build",
+    "started_at": "2027-01-01T18:27:17.943Z",
+    "next_run_at": "2027-01-02T10:37:00.000Z"
   },
   "budget": {
     "day_cap_usd": 13,
     "spent_today_usd": 0,
-    "sdk_credit_used_usd": 10.8498,
+    "sdk_credit_used_usd": 0,
     "api_used_usd": 0,
-    "month_spent_usd": 10.8494,
+    "month_spent_usd": 0,
     "month_cap_usd": 250,
     "month_sdk_credit_usd": 100
   },
@@ -24,7 +24,58 @@
     "n": 4
   },
   "challengers": [],
-  "agents": [],
+  "agents": [
+    {
+      "id": "builder-1",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: colour matching against the clock",
+      "project_id": "",
+      "started_at": "2027-01-01T18:27:17.943Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-2",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: donation log for a charity",
+      "project_id": "",
+      "started_at": "2027-01-01T18:27:17.943Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-3",
+      "role": "builder",
+      "status": "working",
+      "task": "web app: wardrobe planner",
+      "project_id": "",
+      "started_at": "2027-01-01T18:27:17.943Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-4",
+      "role": "builder",
+      "status": "working",
+      "task": "web game: lane-dodging racer",
+      "project_id": "",
+      "started_at": "2027-01-01T18:27:17.943Z",
+      "tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "id": "builder-5",
+      "role": "builder",
+      "status": "working",
+      "task": "saas: workout plans for personal-training clients",
+      "project_id": "",
+      "started_at": "2027-01-01T18:27:17.943Z",
+      "tokens": 0,
+      "cost_usd": 0
+    }
+  ],
   "projects": [
     {
       "id": "p-20261231-web_game-3-abd2",
